@@ -1,32 +1,39 @@
 import Link from 'next/link';
-import {essays} from '../../content/essays';
+import {works} from '../../content/books';
 
 export const metadata = {
   title: 'Author · Aron Roberts',
-  description: 'Essays by Aron Roberts about Whittier, Long Beach, and the years after college.',
+  description: 'Books by Aron Roberts: The Cities of Stone Saga, the Freedom Day Trilogy, and Chasing Clarity.',
 };
 
 /**
- * Author homepage: a short introduction and the essay list.
+ * Author homepage: published and forthcoming books.
  * @return {import('react').ReactElement}
  */
 export default function AuthorHome() {
   return (
     <main className='author-home'>
       <p className='author-kicker'>Author</p>
-      <h1>A life told in three chapters.</h1>
+      <h1>Published, and still to come.</h1>
       <p className='author-lede'>
-        Aron Roberts writes about the places and people that shaped him:
-        a childhood in Whittier, the years at California State University
-        Long Beach, and the work that followed.
+        Aron Roberts is a technologist, storyteller, and lifelong reader.
+        The Cities of Stone saga is underway. The Freedom Day Trilogy and
+        Chasing Clarity are still to be published.
       </p>
       <ol className='author-list'>
-        {essays.map((essay) => (
-          <li key={essay.slug}>
-            <Link href={'/author/' + essay.slug}>
-              <p className='author-kicker'>{essay.place}</p>
-              <h2>{essay.title}</h2>
-              <p>{essay.paragraphs[0]}</p>
+        {works.map((work) => (
+          <li key={work.slug}>
+            <Link href={'/author/' + work.slug}>
+              <span className={'jacket ' + work.jacket} aria-hidden='true'>
+                <span>{work.kind}</span>
+                <strong>{work.shortTitle}</strong>
+              </span>
+              <span className='work-copy'>
+                <p className='author-kicker'>{work.status}</p>
+                <h2>{work.title}</h2>
+                {work.subtitle ? <p className='work-subtitle'>{work.subtitle}</p> : null}
+                <p>{work.summary}</p>
+              </span>
             </Link>
           </li>
         ))}

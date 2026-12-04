@@ -16,7 +16,7 @@ export default function AuthorLayout({children}) {
       </header>
       {children}
       <footer className='author-foot'>
-        <span>Essays by Aron Roberts</span>
+        <span>Books by Aron Roberts</span>
         <Link href='/'>Both sites</Link>
       </footer>
     </div>

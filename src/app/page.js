@@ -24,13 +24,13 @@ export default function GatePage() {
         </Link>
         <Link href='/author' className='gate-card gate-author'>
           <blockquote className='gate-quote'>
-            These are the years that would forever define who Aron Roberts became.
+            In a world without sun or stars, water belongs to the cities.
           </blockquote>
           <div className='gate-card-copy'>
             <p className='gate-index'>02</p>
             <h2>Author page</h2>
-            <p>Essays from Whittier, Long Beach, and the years after.</p>
-            <span className='gate-enter'>Read the writing</span>
+            <p>The Cities of Stone saga, the Freedom Day Trilogy, and Chasing Clarity.</p>
+            <span className='gate-enter'>See the books</span>
           </div>
         </Link>
       </div>

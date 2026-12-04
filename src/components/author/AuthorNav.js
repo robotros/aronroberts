@@ -4,22 +4,24 @@ import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 
 const links = [
-  {href: '/author', label: 'Home'},
-  {href: '/author/early-life', label: 'Early Life'},
-  {href: '/author/college-years', label: 'College Years'},
-  {href: '/author/adulthood', label: 'Adulthood'},
+  {href: '/author', label: 'Books'},
+  {href: '/author/cities-of-stone', label: 'Cities of Stone'},
+  {href: '/author/freedom-day', label: 'Freedom Day'},
+  {href: '/author/chasing-clarity', label: 'Chasing Clarity'},
 ];
 
 /**
- * Author-site navigation. Highlights the current essay.
+ * Author-site navigation. Highlights the current book page.
  * @return {import('react').ReactElement}
  */
 export default function AuthorNav() {
   const pathname = usePathname();
   return (
-    <nav className='author-nav' aria-label='Author pages'>
+    <nav className='author-nav' aria-label='Books'>
       {links.map((link) => {
-        const current = pathname === link.href;
+        const current = link.href === '/author'
+          ? pathname === '/author'
+          : pathname.startsWith(link.href);
         return (
           <Link
             key={link.href}

@@ -52,10 +52,17 @@
 }
 
 .author-home,
-.essay {
-  width: min(760px, calc(100% - 48px));
+.work {
+  width: min(920px, calc(100% - 48px));
   margin: 0 auto;
   padding: 64px 0 80px;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 48px;
+  align-items: start;
 }
 
 .author-kicker,
@@ -69,7 +76,7 @@
 }
 
 .author-home h1,
-.essay h1 {
+.work h1 {
   margin: 0 0 20px;
   color: #1c1612;
   font-family: Fraunces, Georgia, serif;
@@ -80,10 +87,61 @@
 }
 
 .author-lede,
-.essay p,
+.work p,
 .author-list p {
   font-size: 20px;
   line-height: 1.6;
+}
+
+.work-subtitle {
+  margin: -8px 0 16px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+}
+
+.jacket {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 150px;
+  min-height: 220px;
+  padding: 16px;
+  box-shadow: 8px 10px 0 rgba(28, 22, 18, 0.12);
+}
+
+.jacket span,
+.jacket strong {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jacket span {
+  font-size: 11px;
+}
+
+.jacket strong {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.jacket-stone {
+  background: #1c1915;
+  color: #f3ecdf;
+}
+
+.jacket-freedom {
+  background: #1d3a5f;
+  color: #f4f7fb;
+}
+
+.jacket-clarity {
+  background: #efe6d8;
+  color: #1c1612;
+  border: 1px solid #c9bba8;
 }
 
 .author-list {
@@ -95,11 +153,18 @@
 }
 
 .author-list a {
-  display: block;
-  padding: 22px 0;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  padding: 28px 0;
   border-top: 1px solid #d9cbb8;
   color: inherit;
   text-decoration: none;
+}
+
+.work-copy {
+  display: block;
+  min-width: 0;
 }
 
 .author-list h2 {
@@ -115,8 +180,41 @@
   color: #3d342c;
 }
 
-.essay p {
-  margin: 0 0 22px;
+.book-list {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-list li {
+  padding: 22px 0;
+  border-top: 1px solid #d9cbb8;
+}
+
+.book-list h2 {
+  margin: 6px 0 8px;
+  color: #1c1612;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 32px;
+  font-weight: 560;
+}
+
+.book-list a {
+  color: #8c3a2f;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.book-list a:hover,
+.book-list a:focus-visible {
+  text-decoration: underline;
+}
+
+.work-wait {
+  margin-top: 12px;
 }
 
 .essay-turn {
@@ -167,7 +265,16 @@
   }
 
   .author-home h1,
-  .essay h1 {
+  .work h1 {
     font-size: 40px;
+  }
+
+  .author-list a,
+  .work {
+    display: block;
+  }
+
+  .jacket {
+    margin-bottom: 18px;
   }
 }
