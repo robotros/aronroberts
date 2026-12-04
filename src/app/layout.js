@@ -1,29 +1,15 @@
 import Script from 'next/script';
-import Head from '../components/Head';
-import Foot from '../components/Foot';
 import './globals.css';
-
-const nav = [
-  {path: '/', label: 'Portfolio'},
-  {path: '/Bio', label: 'Bio'},
-  {path: '/Credentials', label: 'Credentials'},
-];
-
-const social = [
-  {url: 'https://www.linkedin.com/in/aronroberts'},
-  {url: 'https://github.com/robotros'},
-];
 
 export const metadata = {
   title: 'Aron Roberts',
-  description: 'Aron Roberts is a innovator in the technology space with over 10 years of experience in corperate Information Technology.',
-  keywords: ['wmpq', 'gaming', 'clan', 'esports', 'charity', 'twitch', 'IT', 'portfolio', 'Aron Roberts', 'information technology', 'office365', 'microsoft', 'developer'],
+  description: 'Aron Roberts, engineer and author. Choose the technical portfolio or the author page.',
   authors: [{name: 'Aron Roberts'}],
   icons: {icon: '/favicon.ico'},
 };
 
 /**
- * Site shell shared by Portfolio, Bio, and Credentials.
+ * Shared document shell. Portfolio chrome lives on the portfolio route.
  * @param {{children: import('react').ReactNode}} props
  * @return {import('react').ReactElement}
  */
@@ -31,8 +17,7 @@ export default function RootLayout({children}) {
   return (
     <html lang='en'>
       <head>
-        <link href='https://fonts.googleapis.com/css?family=Expletus+Sans' rel='stylesheet' />
-        <link href='https://fonts.googleapis.com/css?family=Overlock+SC' rel='stylesheet' />
+        <link href='https://fonts.googleapis.com/css2?family=Expletus+Sans&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap' rel='stylesheet' />
         <link
           rel='stylesheet'
           href='https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css'
@@ -41,13 +26,7 @@ export default function RootLayout({children}) {
         />
       </head>
       <body>
-        <main className='app'>
-          <Head Nav={nav} />
-          <div className='center'>
-            {children}
-          </div>
-          <Foot social={social} />
-        </main>
+        {children}
         <Script
           src='https://code.jquery.com/jquery-3.3.1.slim.min.js'
           integrity='sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo'

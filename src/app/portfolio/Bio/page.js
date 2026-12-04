@@ -1,7 +1,7 @@
-import Bio from '../../components/Bio';
+import Bio from '../../../components/Bio';
 
 /**
- * Bio route, previously path `/Bio`.
+ * Portfolio bio route.
  * @return {import('react').ReactElement}
  */
 export default function BioPage() {
