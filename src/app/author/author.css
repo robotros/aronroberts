@@ -1,0 +1,173 @@
+.author-site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f3ecdf;
+  color: #1c1612;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 400;
+}
+
+.author-mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 8vw 18px;
+  border-bottom: 1px solid #d9cbb8;
+}
+
+.author-word {
+  color: #1c1612;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 28px;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.author-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: flex-end;
+}
+
+.author-nav a {
+  color: #5c5148;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.author-nav a[aria-current='page'] {
+  color: #8c3a2f;
+}
+
+.author-nav a:hover,
+.author-nav a:focus-visible {
+  color: #1c1612;
+}
+
+.author-home,
+.essay {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 64px 0 80px;
+}
+
+.author-kicker,
+.essay-kicker {
+  margin: 0 0 12px;
+  color: #8c3a2f;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.author-home h1,
+.essay h1 {
+  margin: 0 0 20px;
+  color: #1c1612;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 58px;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.author-lede,
+.essay p,
+.author-list p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.author-list {
+  display: grid;
+  gap: 18px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.author-list a {
+  display: block;
+  padding: 22px 0;
+  border-top: 1px solid #d9cbb8;
+  color: inherit;
+  text-decoration: none;
+}
+
+.author-list h2 {
+  margin: 6px 0 8px;
+  color: #1c1612;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 32px;
+  font-weight: 560;
+}
+
+.author-list p {
+  margin: 0;
+  color: #3d342c;
+}
+
+.essay p {
+  margin: 0 0 22px;
+}
+
+.essay-turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid #d9cbb8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 15px;
+}
+
+.essay-turn a {
+  color: #8c3a2f;
+  text-decoration: none;
+}
+
+.essay-turn a:hover,
+.essay-turn a:focus-visible {
+  text-decoration: underline;
+}
+
+.author-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 8vw 32px;
+  border-top: 1px solid #d9cbb8;
+  color: #5c5148;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+.author-foot a {
+  color: #8c3a2f;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .author-mast,
+  .author-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .author-home h1,
+  .essay h1 {
+    font-size: 40px;
+  }
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import React, {Component} from 'react';
+import Link from 'next/link';
 import NavLink from './NavLink';
 import PropTypes from 'prop-types';
 
@@ -18,9 +19,9 @@ class Head extends Component {
       <header>
         <nav className='navbar navbar-expand-lg navbar-dark bg-dark fixed-top'>
           <div className='container'>
-            <div className='navbar-brand'>
-              <img className='logo img-fluid' src='/img/qrcode.png' alt='Roberts'></img>
-            </div>
+            <Link href='/' className='navbar-brand' aria-label='Aron Roberts home'>
+              <img className='logo img-fluid' src='/img/qrcode.png' alt=''></img>
+            </Link>
             <button className='navbar-toggler'
               type='button'
               data-toggle='collapse'

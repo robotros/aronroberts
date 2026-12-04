@@ -1,0 +1,142 @@
+.gate {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0e1218;
+  color: #f6f3ee;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-weight: 400;
+}
+
+.gate-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.gate-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.gate-card,
+.gate-card:hover,
+.gate-card:focus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+  padding: 36px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.gate-card:hover .gate-enter,
+.gate-card:focus-visible .gate-enter {
+  transform: translateX(6px);
+}
+
+.gate-card:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -10px;
+}
+
+.gate-tech {
+  background: #121820;
+  color: #f4f7fb;
+}
+
+.gate-tech-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+
+.gate-card-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 460px;
+}
+
+.gate-index {
+  margin: 0;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.gate-card h2 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 500;
+}
+
+.gate-tech h2 {
+  font-family: "Expletus Sans", cursive;
+  color: #f4f7fb;
+}
+
+.gate-author {
+  justify-content: space-between;
+  background: #f3ecdf;
+  color: #1c1612;
+}
+
+.gate-quote {
+  max-width: 14em;
+  margin: 12px 0 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #1c1612;
+}
+
+.gate-author h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 560;
+  color: #1c1612;
+}
+
+.gate-card p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.gate-enter {
+  margin-top: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+  transition: transform 160ms ease;
+}
+
+@media (max-width: 800px) {
+  .gate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gate-card h2 {
+    font-size: 36px;
+  }
+
+  .gate-card {
+    min-height: 320px;
+    padding: 28px 22px;
+  }
+}
