@@ -15,7 +15,6 @@ export default function AuthorHome() {
   return (
     <main className='author-home'>
       <p className='author-kicker'>Author</p>
-      <h1>Published, and still to come.</h1>
       <p className='author-lede'>
         Aron Roberts is a technologist, storyteller, and lifelong reader.
         The Cities of Stone saga is underway. False Continuity and
