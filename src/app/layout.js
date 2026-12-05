@@ -3,8 +3,8 @@ import JsonLd from '../components/JsonLd';
 import {pageMeta, personJsonLd, siteUrl, websiteJsonLd} from '../lib/site';
 
 const home = pageMeta({
-  title: 'Aron Roberts',
-  description: 'Aron Roberts is an IT applications leader and fiction author. Professional work, ERP, and books.',
+  title: 'Aron Roberts · IT leader and author',
+  description: 'Aron Roberts is an IT applications leader at Vytalogy Wellness and the author of The Fractured City, book one of the Cities of Stone saga.',
   path: '/',
 });
 

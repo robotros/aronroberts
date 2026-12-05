@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import {workBySlug} from '../../content/books';
+import {breadcrumbJsonLd, seriesJsonLd} from '../../lib/site';
+import JsonLd from '../JsonLd';
 import BookActions from './BookActions';
 import Cover from './Cover';
 
@@ -13,6 +15,12 @@ export default function WorkPage({slug}) {
   const {work, previous, next} = found;
   return (
     <article className='work'>
+      <JsonLd data={seriesJsonLd(work)} />
+      <JsonLd data={breadcrumbJsonLd([
+        {name: 'Aron Roberts', path: '/'},
+        {name: 'Books', path: '/author'},
+        {name: work.shortTitle, path: '/author/' + work.slug},
+      ])} />
       <Cover work={work} named />
       <div>
         <p className='author-kicker'>{work.status}</p>

@@ -26,6 +26,24 @@ export default function sitemap() {
   return paths.map((path) => ({
     url: siteUrl + path,
     changeFrequency: path === '/' ? 'weekly' : 'monthly',
-    priority: path === '/' ? 1 : 0.7,
+    priority: priorityFor(path),
   }));
+}
+
+/**
+ * Published book and the two front doors rank above character lists.
+ * @param {string} path
+ * @return {number}
+ */
+function priorityFor(path) {
+  if (path === '/') {
+    return 1;
+  }
+  if (path === '/author' || path === '/author/cities-of-stone' || path === '/author/the-fractured-city' || path === '/professional') {
+    return 0.8;
+  }
+  if (path.endsWith('/characters')) {
+    return 0.4;
+  }
+  return 0.6;
 }

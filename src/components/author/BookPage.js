@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {bookBySlug} from '../../content/books';
-import {bookJsonLd} from '../../lib/site';
+import {bookJsonLd, breadcrumbJsonLd} from '../../lib/site';
 import JsonLd from '../JsonLd';
 import BookActions from './BookActions';
 
@@ -18,6 +18,12 @@ export default function BookPage({slug}) {
   return (
     <article className='work'>
       <JsonLd data={bookJsonLd(work, book)} />
+      <JsonLd data={breadcrumbJsonLd([
+        {name: 'Aron Roberts', path: '/'},
+        {name: 'Books', path: '/author'},
+        {name: work.shortTitle, path: '/author/' + work.slug},
+        {name: book.title, path: '/author/' + book.slug},
+      ])} />
       {work.cover ? (
         <img className='cover' src={work.cover} alt={book.title + ' cover'} />
       ) : (
