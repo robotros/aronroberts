@@ -18,6 +18,15 @@
   font-size: 13px;
 }
 
+.gate-bar h1 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+}
+
 .gate-grid {
   flex: 1;
   display: grid;

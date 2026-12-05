@@ -9,7 +9,7 @@ export default function GatePage() {
   return (
     <main className='gate'>
       <div className='gate-bar'>
-        <span>Aron Roberts</span>
+        <h1>Aron Roberts</h1>
         <span>Two ways in</span>
       </div>
       <div className='gate-grid'>

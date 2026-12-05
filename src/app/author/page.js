@@ -4,8 +4,8 @@ import Cover from '../../components/author/Cover';
 import {pageMeta} from '../../lib/site';
 
 export const metadata = pageMeta({
-  title: 'Author · Aron Roberts',
-  description: 'Books by Aron Roberts: The Cities of Stone Saga, False Continuity, and Chasing Clarity.',
+  title: 'Books by Aron Roberts',
+  description: 'Books by Aron Roberts: The Cities of Stone saga, including The Fractured City, plus False Continuity and the memoir Chasing Clarity.',
   path: '/author',
   image: '/covers/cities-of-stone.webp',
 });

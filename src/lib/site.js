@@ -7,23 +7,23 @@ const sameAs = [
 
 /**
  * Shared title, description, canonical, and social tags for one path.
- * @param {{title: string, description: string, path: string, image?: string}} page
+ * @param {{title: string, description: string, path: string, image?: string, canonical?: string}} page
  * @return {import('next').Metadata}
  */
-function pageMeta({title, description, path, image}) {
+function pageMeta({title, description, path, image, canonical}) {
   const picture = image || '/brand/mark.webp';
   return {
     title,
     description,
-    alternates: {canonical: path},
+    alternates: {canonical: canonical || path},
     openGraph: {
       title,
       description,
-      url: path,
+      url: canonical || path,
       siteName: 'Aron Roberts',
       type: 'website',
       locale: 'en_US',
-      images: [picture],
+      images: [{url: picture, alt: title}],
     },
     twitter: {
       card: image ? 'summary_large_image' : 'summary',
@@ -32,6 +32,33 @@ function pageMeta({title, description, path, image}) {
       images: [picture],
     },
   };
+}
+
+const months = {
+  January: '01',
+  February: '02',
+  March: '03',
+  April: '04',
+  May: '05',
+  June: '06',
+  July: '07',
+  August: '08',
+  September: '09',
+  October: '10',
+  November: '11',
+  December: '12',
+};
+
+/**
+ * @param {string} when Display date such as "December 21, 2025".
+ * @return {string|undefined}
+ */
+function isoDate(when) {
+  const match = /^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})$/.exec(when);
+  if (!match || !months[match[1]]) {
+    return undefined;
+  }
+  return match[3] + '-' + months[match[1]] + '-' + match[2].padStart(2, '0');
 }
 
 /**
@@ -65,28 +92,87 @@ function bookJsonLd(work, book) {
     url: siteUrl + '/author/' + book.slug,
     description: book.blurb || book.description,
     image: book.cover || work.cover ? siteUrl + (book.cover || work.cover) : undefined,
+    inLanguage: 'en',
+    genre: work.kind === 'Trilogy' ? undefined : work.kind,
+    isbn: listedIsbn(book),
     isPartOf: {
       '@type': 'BookSeries',
       name: work.title,
+      url: siteUrl + '/author/' + work.slug,
     },
-    sameAs: book.ubl || undefined,
-    isbn: listedIsbn(book),
   };
+  if (book.ubl) {
+    const ebook = (book.editions || []).find((edition) => edition.format === 'Ebook' && edition.price);
+    data.offers = {
+      '@type': 'Offer',
+      url: book.ubl,
+      priceCurrency: ebook ? 'USD' : undefined,
+      price: ebook ? ebook.price : undefined,
+      availability: book.status === 'Preorder'
+        ? 'https://schema.org/PreOrder'
+        : 'https://schema.org/InStock',
+    };
+  }
   if (book.status === 'Published' && book.when) {
-    const parsed = new Date(book.when);
-    if (!Number.isNaN(parsed.getTime())) {
-      data.datePublished = parsed.toISOString().slice(0, 10);
-    }
+    data.datePublished = isoDate(book.when);
   }
   return data;
+}
+
+/**
+ * @param {{title: string, slug: string, summary: string, cover?: string, books: {title: string, slug: string}[]}} work
+ * @return {object}
+ */
+function seriesJsonLd(work) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BookSeries',
+    name: work.title,
+    url: siteUrl + '/author/' + work.slug,
+    description: work.summary,
+    image: work.cover ? siteUrl + work.cover : undefined,
+    author: {
+      '@type': 'Person',
+      name: 'Aron Roberts',
+      url: siteUrl,
+    },
+    hasPart: work.books.map((book) => ({
+      '@type': 'Book',
+      name: book.title,
+      url: siteUrl + '/author/' + book.slug,
+      isbn: listedIsbn(book),
+    })),
+  };
+}
+
+/**
+ * @param {{name: string, path: string}[]} items
+ * @return {object}
+ */
+function breadcrumbJsonLd(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: siteUrl + item.path,
+    })),
+  };
 }
 
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Aron Roberts',
-  jobTitle: 'IT Applications Leader',
+  jobTitle: 'Information Technology Application Manager',
+  description: 'IT applications leader and fiction author.',
   url: siteUrl,
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Vytalogy Wellness',
+  },
   sameAs,
   homeLocation: {
     '@type': 'Place',
@@ -102,4 +188,13 @@ const websiteJsonLd = {
   description: 'IT applications leadership and fiction by Aron Roberts.',
 };
 
-export {siteUrl, sameAs, pageMeta, bookJsonLd, personJsonLd, websiteJsonLd};
+export {
+  siteUrl,
+  sameAs,
+  pageMeta,
+  bookJsonLd,
+  seriesJsonLd,
+  breadcrumbJsonLd,
+  personJsonLd,
+  websiteJsonLd,
+};
