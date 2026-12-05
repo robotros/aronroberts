@@ -4,9 +4,9 @@ import {pageMeta} from '../../../../lib/site';
 
 export const metadata = pageMeta({
   title: 'Meet the Characters — The Fractured City · Aron Roberts',
-  description: 'Ash, Edda, and Ren, from The Fractured City.',
+  description: 'Character cards from The Fractured City, including Ash, Edda, and Ren.',
   path: '/author/the-fractured-city/characters',
-  image: '/covers/cities-of-stone.webp',
+  image: '/covers/the-fractured-city/ash.webp',
 });
 
 /**
