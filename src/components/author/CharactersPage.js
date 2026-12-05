@@ -24,11 +24,13 @@ export default function CharactersPage({slug}) {
           key={character.slug}
         >
           {character.image ? (
-            <img src={character.image} alt={character.name + (character.role ? ', ' + character.role : '')} />
+            <img src={character.image} alt={character.name + ' character card' + (character.role ? ', ' + character.role : '')} />
           ) : null}
           <div>
             <h2>{character.name}</h2>
-            <p>{character.bio || character.role}</p>
+            {character.bio || character.role ? (
+              <p>{character.bio || character.role}</p>
+            ) : null}
           </div>
         </article>
       ))}
