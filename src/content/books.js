@@ -7,6 +7,7 @@ const works = [
     status: 'Book 1 published',
     jacket: 'jacket-stone',
     cover: '/covers/cities-of-stone.webp',
+    arc: 'https://booksprout.co/reviewer/team/81270/cities-of-stone-arc',
     summary: 'A world without sun or stars, where water belongs to the cities and so do the people who can find it.',
     books: [
       {
