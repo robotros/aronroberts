@@ -16,7 +16,7 @@ const works = [
         status: 'Published',
         when: 'December 21, 2025',
         description: 'In a world without sun or stars, water belongs to the cities, and so do the people who can find it. When a hunted dreamer follows a trail of ancient stone, a soldier and a scavenger are drawn into a struggle over the truth beneath the walls.',
-        ubl: null,
+        ubl: 'https://books2read.com/u/bzOQN2',
         characters: [
           {
             slug: 'ash',
@@ -42,7 +42,7 @@ const works = [
         status: 'Preorder',
         when: 'June 1, 2027',
         description: 'After Onyx falls, refugees reach Granite Keep, where children are tested at the gate and taken beneath the stone. Ash enters to find a boy from his recurring visions. Edda knows the fortress. Ren knows how its gates can be bought. Their rescue may cost an entire city its water.',
-        ubl: null,
+        ubl: 'https://books2read.com/u/5O2k56',
         characters: [
           {
             slug: 'ash',
