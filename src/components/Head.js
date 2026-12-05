@@ -17,7 +17,7 @@ class Head extends Component {
     return (
       <header className='profile-bar'>
         <Link href='/' className='profile-brand'>Aron Roberts</Link>
-        <nav aria-label='Portfolio'>
+        <nav aria-label='Professional'>
           <ul className='profile-nav'>
             {this.props.Nav.map((L) =>
               <NavLink

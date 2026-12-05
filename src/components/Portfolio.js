@@ -68,7 +68,7 @@ export default function Portfolio() {
           ))}
         </ol>
         <p className='profile-more'>
-          <Link href='/portfolio/Credentials'>Education and certificates</Link>
+          <Link href='/professional/Credentials'>Education and certificates</Link>
         </p>
       </section>
     </main>

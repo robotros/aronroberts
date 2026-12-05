@@ -4,9 +4,9 @@ import {pageMeta} from '../../lib/site';
 import './portfolio.css';
 
 const nav = [
-  {path: '/portfolio', label: 'Portfolio'},
-  {path: '/portfolio/Bio', label: 'Bio'},
-  {path: '/portfolio/Credentials', label: 'Credentials'},
+  {path: '/professional', label: 'Professional'},
+  {path: '/professional/Bio', label: 'Bio'},
+  {path: '/professional/Credentials', label: 'Credentials'},
   {path: '/author', label: 'Author'},
 ];
 
@@ -18,7 +18,7 @@ const social = [
 export const metadata = pageMeta({
   title: 'IT Applications Leader · Aron Roberts',
   description: 'Aron Roberts is Information Technology Application Manager at Vytalogy Wellness, leading ERP programs and systems and AI adoption on Microsoft Fabric, Power Automate, and Copilot.',
-  path: '/portfolio',
+  path: '/professional',
 });
 
 /**

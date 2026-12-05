@@ -13,19 +13,16 @@ export default function GatePage() {
         <span>Two ways in</span>
       </div>
       <div className='gate-grid'>
-        <Link href='/portfolio' className='gate-card gate-tech'>
+        <Link href='/professional' className='gate-card gate-tech'>
           <img className='gate-tech-photo' src='/img/banner.jpg' alt='' />
           <div className='gate-card-copy'>
             <p className='gate-index'>01</p>
             <h2>IT leadership</h2>
             <p>ERP programs, systems and AI adoption, and credentials.</p>
-            <span className='gate-enter'>Enter the portfolio</span>
+            <span className='gate-enter'>Enter professional</span>
           </div>
         </Link>
         <Link href='/author' className='gate-card gate-author'>
-          <blockquote className='gate-quote'>
-            In a world without sun or stars, water belongs to the cities.
-          </blockquote>
           <div className='gate-card-copy'>
             <p className='gate-index'>02</p>
             <h2>Author page</h2>

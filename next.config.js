@@ -40,6 +40,16 @@ const nextConfig = {
         destination: '/author/false-continuity',
         permanent: true,
       },
+      {
+        source: '/portfolio',
+        destination: '/professional',
+        permanent: true,
+      },
+      {
+        source: '/portfolio/:path*',
+        destination: '/professional/:path*',
+        permanent: true,
+      },
     ];
   },
   async headers() {
