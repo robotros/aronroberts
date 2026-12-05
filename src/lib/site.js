@@ -129,7 +129,7 @@ function seriesJsonLd(work) {
     '@type': 'BookSeries',
     name: work.title,
     url: siteUrl + '/author/' + work.slug,
-    description: work.summary,
+    description: work.summary || work.subtitle,
     image: work.cover ? siteUrl + work.cover : undefined,
     author: {
       '@type': 'Person',

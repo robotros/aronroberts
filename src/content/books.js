@@ -216,7 +216,7 @@ const works = [
     kind: 'Memoir',
     status: 'To be published',
     jacket: 'jacket-clarity',
-    summary: 'A memoir still to be published.',
+    summary: '',
     books: [],
   },
 ];
