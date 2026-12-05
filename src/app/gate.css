@@ -92,24 +92,33 @@
 
 .gate-author {
   justify-content: space-between;
-  background: #f3ecdf;
-  color: #1c1612;
+  background:
+    linear-gradient(180deg, rgba(35, 38, 41, 0.2), rgba(35, 38, 41, 0.82)),
+    url("/brand/texture.webp") center / cover no-repeat;
+  color: #e6d8c4;
 }
 
 .gate-quote {
   max-width: 14em;
   margin: 12px 0 0;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 34px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-style: italic;
   font-weight: 500;
-  line-height: 1.25;
-  color: #1c1612;
+  line-height: 1.2;
+  color: #e6d8c4;
 }
 
 .gate-author h2 {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 560;
-  color: #1c1612;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  color: #e6d8c4;
+}
+
+.gate-author .gate-index,
+.gate-author .gate-enter {
+  color: #b66e3b;
+  font-family: Cinzel, "Times New Roman", serif;
 }
 
 .gate-card p {

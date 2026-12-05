@@ -11,7 +11,9 @@ export default function AuthorLayout({children}) {
   return (
     <div className='author-site'>
       <header className='author-mast'>
-        <Link href='/author' className='author-word'>Aron Roberts</Link>
+        <Link href='/author' className='author-mark'>
+          <img src='/brand/mark.webp' alt='Aron Roberts' />
+        </Link>
         <AuthorNav />
       </header>
       {children}

@@ -1,11 +1,26 @@
 .author-site {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: #f3ecdf;
-  color: #1c1612;
+  background: #232629;
+  color: #e6d8c4;
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 400;
+}
+
+.author-site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/brand/texture.webp") center / cover no-repeat;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.author-site > * {
+  position: relative;
+  z-index: 1;
 }
 
 .author-mast {
@@ -13,17 +28,19 @@
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 28px 8vw 18px;
-  border-bottom: 1px solid #d9cbb8;
+  padding: 22px 6vw 16px;
+  border-bottom: 1px solid rgba(183, 154, 122, 0.35);
 }
 
-.author-word {
-  color: #1c1612;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 28px;
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  text-decoration: none;
+.author-mark {
+  display: block;
+  line-height: 0;
+}
+
+.author-mark img {
+  display: block;
+  height: 92px;
+  width: auto;
 }
 
 .author-nav {
@@ -34,21 +51,21 @@
 }
 
 .author-nav a {
-  color: #5c5148;
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  color: #b79a7a;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
 }
 
 .author-nav a[aria-current='page'] {
-  color: #8c3a2f;
+  color: #e6d8c4;
 }
 
 .author-nav a:hover,
 .author-nav a:focus-visible {
-  color: #1c1612;
+  color: #e6d8c4;
 }
 
 .author-home,
@@ -68,22 +85,22 @@
 .author-kicker,
 .essay-kicker {
   margin: 0 0 12px;
-  color: #8c3a2f;
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  color: #b66e3b;
+  font-family: Cinzel, "Times New Roman", serif;
   font-size: 13px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .author-home h1,
 .work h1 {
   margin: 0 0 20px;
-  color: #1c1612;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 58px;
-  font-weight: 560;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  color: #e6d8c4;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
 }
 
 .author-lede,
@@ -95,8 +112,9 @@
 
 .work-subtitle {
   margin: -8px 0 16px;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 24px;
+  color: #b79a7a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
   font-style: italic;
 }
 
@@ -107,12 +125,12 @@
   width: 150px;
   min-height: 220px;
   padding: 16px;
-  box-shadow: 8px 10px 0 rgba(28, 22, 18, 0.12);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.35);
 }
 
 .jacket span,
 .jacket strong {
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-family: Cinzel, "Times New Roman", serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -133,23 +151,23 @@
   flex-shrink: 0;
   width: 150px;
   height: auto;
-  box-shadow: 8px 10px 0 rgba(28, 22, 18, 0.12);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.35);
 }
 
 .jacket-stone {
-  background: #1c1915;
-  color: #f3ecdf;
+  background: #232629;
+  color: #e6d8c4;
+  box-shadow: inset 0 0 0 1px #b66e3b;
 }
 
 .jacket-continuity {
-  background: #1d3a5f;
-  color: #f4f7fb;
+  background: #5c6871;
+  color: #e6d8c4;
 }
 
 .jacket-clarity {
-  background: #efe6d8;
-  color: #1c1612;
-  border: 1px solid #c9bba8;
+  background: #e6d8c4;
+  color: #232629;
 }
 
 .author-list {
@@ -165,7 +183,7 @@
   gap: 28px;
   align-items: flex-start;
   padding: 28px 0;
-  border-top: 1px solid #d9cbb8;
+  border-top: 1px solid rgba(183, 154, 122, 0.35);
   color: inherit;
   text-decoration: none;
 }
@@ -177,15 +195,15 @@
 
 .author-list h2 {
   margin: 6px 0 8px;
-  color: #1c1612;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 32px;
-  font-weight: 560;
+  color: #e6d8c4;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
 }
 
 .author-list p {
   margin: 0;
-  color: #3d342c;
+  color: #e6d8c4;
 }
 
 .book-list {
@@ -196,30 +214,30 @@
 
 .book-list li {
   padding: 22px 0;
-  border-top: 1px solid #d9cbb8;
+  border-top: 1px solid rgba(183, 154, 122, 0.35);
 }
 
 .book-list h2 {
   margin: 6px 0 8px;
-  color: #1c1612;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 32px;
-  font-weight: 560;
+  color: #e6d8c4;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
 }
 
 .book-list h2 a {
-  color: #1c1612;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 32px;
-  font-weight: 560;
-  letter-spacing: -0.03em;
+  color: #e6d8c4;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   text-transform: none;
   text-decoration: none;
 }
 
 .book-list h2 a:hover,
 .book-list h2 a:focus-visible {
-  color: #8c3a2f;
+  color: #b66e3b;
 }
 
 .book-actions {
@@ -232,9 +250,9 @@
 .book-actions a {
   display: inline-block;
   padding: 10px 16px;
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   line-height: 1.2;
   text-transform: uppercase;
   text-decoration: none;
@@ -243,30 +261,30 @@
 .book-actions a.store-link,
 .book-actions a.store-link:hover,
 .book-actions a.store-link:focus-visible {
-  background: #8c3a2f;
-  color: #f3ecdf;
+  background: #b66e3b;
+  color: #232629;
 }
 
 .book-actions a.meet-link,
 .book-actions a.meet-link:hover,
 .book-actions a.meet-link:focus-visible {
   background: transparent;
-  color: #8c3a2f;
-  box-shadow: inset 0 0 0 1px #8c3a2f;
+  color: #e6d8c4;
+  box-shadow: inset 0 0 0 1px #b66e3b;
 }
 
 .character {
   padding: 32px 0 8px;
-  border-top: 1px solid #d9cbb8;
+  border-top: 1px solid rgba(183, 154, 122, 0.35);
 }
 
 .character h2 {
   margin: 0 0 14px;
-  color: #1c1612;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 48px;
-  font-weight: 560;
-  letter-spacing: -0.03em;
+  color: #e6d8c4;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 52px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   line-height: 1;
 }
 
@@ -286,19 +304,20 @@
   display: block;
   width: 100%;
   height: auto;
-  box-shadow: 8px 10px 0 rgba(28, 22, 18, 0.12);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.35);
 }
 
 .character-back {
   margin-top: 36px;
   padding-top: 18px;
-  border-top: 1px solid #d9cbb8;
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
-  font-size: 15px;
+  border-top: 1px solid rgba(183, 154, 122, 0.35);
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
 }
 
 .character-back a {
-  color: #8c3a2f;
+  color: #b79a7a;
   text-decoration: none;
 }
 
@@ -317,13 +336,14 @@
   gap: 16px;
   margin-top: 36px;
   padding-top: 18px;
-  border-top: 1px solid #d9cbb8;
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
-  font-size: 15px;
+  border-top: 1px solid rgba(183, 154, 122, 0.35);
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
 }
 
 .essay-turn a {
-  color: #8c3a2f;
+  color: #b79a7a;
   text-decoration: none;
 }
 
@@ -338,14 +358,16 @@
   justify-content: space-between;
   gap: 16px;
   padding: 22px 8vw 32px;
-  border-top: 1px solid #d9cbb8;
-  color: #5c5148;
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
-  font-size: 14px;
+  border-top: 1px solid rgba(183, 154, 122, 0.35);
+  color: #b79a7a;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .author-foot a {
-  color: #8c3a2f;
+  color: #e6d8c4;
   text-decoration: none;
 }
 
@@ -358,9 +380,17 @@
     padding-right: 22px;
   }
 
+  .author-nav {
+    justify-content: flex-start;
+  }
+
+  .author-mark img {
+    height: 72px;
+  }
+
   .author-home h1,
   .work h1 {
-    font-size: 40px;
+    font-size: 42px;
   }
 
   .author-list a,

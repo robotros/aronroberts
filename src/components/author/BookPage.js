@@ -15,10 +15,14 @@ export default function BookPage({slug}) {
   const {work, book} = found;
   return (
     <article className='work'>
-      <div className={'jacket ' + work.jacket} aria-hidden='true'>
-        <span>{book.label}</span>
-        <strong>{book.title}</strong>
-      </div>
+      {work.cover ? (
+        <img className='cover' src={work.cover} alt='' />
+      ) : (
+        <div className={'jacket ' + work.jacket} aria-hidden='true'>
+          <span>{book.label}</span>
+          <strong>{book.title}</strong>
+        </div>
+      )}
       <div>
         <p className='author-kicker'>
           {[work.shortTitle, book.status, book.when].filter(Boolean).join(' · ')}
