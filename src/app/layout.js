@@ -4,7 +4,7 @@ import {pageMeta, personJsonLd, siteUrl, websiteJsonLd} from '../lib/site';
 
 const home = pageMeta({
   title: 'Aron Roberts',
-  description: 'Aron Roberts is an IT applications leader and fiction author. Portfolio, ERP work, and books.',
+  description: 'Aron Roberts is an IT applications leader and fiction author. Professional work, ERP, and books.',
   path: '/',
 });
 
@@ -34,7 +34,7 @@ export default function RootLayout({children}) {
       <head>
         <link rel='preconnect' href='https://fonts.googleapis.com' />
         <link rel='preconnect' href='https://fonts.gstatic.com' crossOrigin='' />
-        <link href='https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Expletus+Sans&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap' rel='stylesheet' />
+        <link href='https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Expletus+Sans&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Source+Sans+3:wght@400;600&display=swap' rel='stylesheet' />
       </head>
       <body>
         <JsonLd data={websiteJsonLd} />

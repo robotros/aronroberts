@@ -4,7 +4,7 @@ import {pageMeta} from '../../../lib/site';
 export const metadata = pageMeta({
   title: 'Credentials · Aron Roberts',
   description: 'Computer science degree, Udacity nanodegree, Scrum, and Microsoft cloud credentials.',
-  path: '/portfolio/Credentials',
+  path: '/professional/Credentials',
 });
 
 /**

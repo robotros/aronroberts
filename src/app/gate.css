@@ -91,26 +91,14 @@
 }
 
 .gate-author {
-  justify-content: space-between;
   background:
     linear-gradient(180deg, rgba(35, 38, 41, 0.2), rgba(35, 38, 41, 0.82)),
     url("/brand/texture.webp") center / cover no-repeat;
   color: #e6d8c4;
 }
 
-.gate-quote {
-  max-width: 14em;
-  margin: 12px 0 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 36px;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.2;
-  color: #e6d8c4;
-}
-
 .gate-author h2 {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: Cinzel, "Times New Roman", serif;
   font-weight: 500;
   color: #e6d8c4;
 }

@@ -8,9 +8,9 @@ import {siteUrl} from '../lib/site';
 export default function sitemap() {
   const paths = [
     '/',
-    '/portfolio',
-    '/portfolio/Bio',
-    '/portfolio/Credentials',
+    '/professional',
+    '/professional/Bio',
+    '/professional/Credentials',
     '/author',
     '/author/bio',
   ];

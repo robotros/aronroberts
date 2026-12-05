@@ -5,7 +5,7 @@
   min-height: 100vh;
   background: #232629;
   color: #e6d8c4;
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "Libre Baskerville", Georgia, serif;
   font-weight: 400;
 }
 
@@ -96,11 +96,11 @@
 .work h1 {
   margin: 0 0 20px;
   color: #e6d8c4;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 64px;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 48px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 0.95;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
 }
 
 .author-lede,
@@ -121,8 +121,8 @@
 .work-subtitle {
   margin: -8px 0 16px;
   color: #b79a7a;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 28px;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 22px;
   font-style: italic;
 }
 
@@ -204,9 +204,10 @@
 .author-list h2 {
   margin: 6px 0 8px;
   color: #e6d8c4;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 36px;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 28px;
   font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .author-list p {
@@ -228,17 +229,18 @@
 .book-list h2 {
   margin: 6px 0 8px;
   color: #e6d8c4;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 36px;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 28px;
   font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .book-list h2 a {
   color: #e6d8c4;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 36px;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 28px;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.04em;
   text-transform: none;
   text-decoration: none;
 }
@@ -292,11 +294,11 @@
 .character h2 {
   margin: 0 0 14px;
   color: #e6d8c4;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 52px;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 40px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
 }
 
 .character p {
