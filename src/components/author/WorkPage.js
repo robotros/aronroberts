@@ -37,13 +37,18 @@ export default function WorkPage({slug}) {
         {work.books.length > 0 ? (
           <ol className='book-list'>
             {work.books.map((book) => (
-              <li key={book.title}>
-                <p className='author-kicker'>
-                  {[book.label, book.status, book.when].filter(Boolean).join(' · ')}
-                </p>
-                <h2><Link href={'/author/' + book.slug}>{book.title}</Link></h2>
-                <p>{book.description}</p>
-                <BookActions book={book} />
+              <li key={book.title} className='book-entry'>
+                {book.cover ? (
+                  <img className='book-cover' src={book.cover} alt={book.title + ' cover'} />
+                ) : null}
+                <div>
+                  <p className='author-kicker'>
+                    {[book.label, book.status, book.when].filter(Boolean).join(' · ')}
+                  </p>
+                  <h2><Link href={'/author/' + book.slug}>{book.title}</Link></h2>
+                  <p>{book.blurb || book.description}</p>
+                  <BookActions book={book} />
+                </div>
               </li>
             ))}
           </ol>

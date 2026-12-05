@@ -16,7 +16,22 @@ const works = [
         label: 'Book 1',
         status: 'Published',
         when: 'December 21, 2025',
+        cover: '/covers/the-fractured-city.webp',
+        blurb: 'In a world without sun or stars, water belongs to the cities, and so do the people who can find it. When a hunted dreamer follows a trail of ancient stone, a soldier and a scavenger are drawn into a struggle over the truth beneath the walls.',
         description: 'In a world without sun or stars, water belongs to the cities, and so do the people who can find it. When a hunted dreamer follows a trail of ancient stone, a soldier and a scavenger are drawn into a struggle over the truth beneath the walls.',
+        longDescription: [
+          'In a world of eternal darkness, humanity survives in city-states where light and water, resources controlled by the enigmatic Remnants, define life. These fortified enclaves offer a stark divide: within, order and privilege; beyond, the wastelands, a desolate expanse haunted by shadows, scavengers, and myths. The Remnants\' control is absolute, but cracks in their perfect dominion are beginning to show.',
+          'The wastelands are a place of danger and whispers, where stories of the Wanderer persist. This cloaked figure, always accompanied by spectral children, is said to walk where ruin awaits. To some, the Wanderer is a savior; to others, an omen of destruction. Wherever his name is spoken, hope and fear follow.',
+          'A boy, trapped in the rigid order of a Remnant-controlled city, is haunted by visions of a crumbling white city and the shadow of the Wanderer. His dreams compel him to seek the truth, even if it means leaving behind the only world he has known.',
+          'A soldier in the militarized Aquila Order serves the Remnants with unwavering loyalty, until the cruelty of her missions forces her to question the morality of her role. As doubts grow, she must choose between duty and the unknown truth that lies beyond the city walls.',
+          'A scavenger, navigating the dangerous in-between of Remnant control and Dustborn defiance, is thrust into the growing storm. His pragmatism is tested as choices ripple outward, drawing him deeper into the conflict.',
+          'As their paths converge, the Remnants\' control begins to falter. Factions clash over water and power, rebellion stirs in the wastelands, and myths bleed into reality. At the center of it all lies the Wanderer and the secrets of the Marble City, a place whose fall holds the key to the world\'s fractured state.',
+        ],
+        editions: [
+          {format: 'Ebook', price: '2.99', isbn: '979-8-22-743605-4'},
+          {format: 'Paperback', price: '19.99', isbn: '979-8-23-186474-4'},
+          {format: 'Audiobook', price: '19.99', isbn: '978-0-46-610111-4'},
+        ],
         ubl: 'https://books2read.com/u/bzOQN2',
         characters: [
           {
@@ -42,7 +57,19 @@ const works = [
         label: 'Book 2',
         status: 'Preorder',
         when: 'June 1, 2027',
+        cover: '/covers/the-unbroken-keep.webp',
+        blurb: 'After Onyx falls, refugees reach Granite Keep, where children are tested at the gate and taken beneath the stone. Ash enters to find a boy from his recurring visions. Edda knows the fortress. Ren knows how its gates can be bought. Their rescue may cost an entire city its water.',
         description: 'After Onyx falls, refugees reach Granite Keep, where children are tested at the gate and taken beneath the stone. Ash enters to find a boy from his recurring visions. Edda knows the fortress. Ren knows how its gates can be bought. Their rescue may cost an entire city its water.',
+        longDescription: [
+          'Onyx has fallen. The people who escaped now camp in sight of Granite Keep, a fortress whose cold lake still feeds its gardens while refugees outside count every cup. At the west gate, soldiers press black plates into children\'s palms. When a plate answers, the child disappears inside.',
+          'Ash has seen one boy\'s hands on grey stone night after night. He believes the visions lead beneath Granite, but the last city he entered collapsed, and he will not risk watching another one fall. Edda once served the Order inside the Keep and knows the archive door, the bells, and the routes that ordinary laborers are not supposed to learn. Ren can move a cart through a gate that asks fewer questions of goods than it does of people.',
+          'Inside the walls, a ledger reduces children to entries, a hidden room conceals the work they perform, and the stone beneath the lake strains under more than the city admits. Ash must learn what holds Granite upright before taking anyone off the stone. Edda must decide what she can put in a record without becoming part of the system that writes it. Ren must choose how much of his livelihood and his hard-won trust he can spend.',
+          'Their mission is not merely to get in. It is to find a way out that does not destroy everyone still inside. In a world where a city\'s survival depends on hands it refuses to name, rescue is only the beginning of the price.',
+        ],
+        editions: [
+          {format: 'Ebook', price: '4.99', isbn: '979-8-23-796391-5'},
+          {format: 'Paperback', price: '22.99', isbn: '979-8-23-590718-8'},
+        ],
         ubl: 'https://books2read.com/u/5O2k56',
         characters: [
           {
@@ -79,7 +106,12 @@ const works = [
         title: 'Deception Day',
         label: 'Book 1',
         status: 'To be published',
+        cover: '/covers/deception-day.webp',
+        blurb: 'Book 1 of False Continuity.',
         description: 'Book 1 of False Continuity.',
+        longDescription: [
+          'Book 1 of False Continuity. Still to be published.',
+        ],
         ubl: null,
         characters: [
           {

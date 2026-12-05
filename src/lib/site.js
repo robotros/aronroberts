@@ -62,9 +62,21 @@ function isoDate(when) {
 }
 
 /**
+ * Paperback ISBN when the sales sheet lists one, otherwise the ebook ISBN.
+ * @param {{editions?: {format: string, isbn?: string}[]}} book
+ * @return {string|undefined}
+ */
+function listedIsbn(book) {
+  const editions = book.editions || [];
+  const paperback = editions.find((edition) => edition.format === 'Paperback' && edition.isbn);
+  const ebook = editions.find((edition) => edition.format === 'Ebook' && edition.isbn);
+  return (paperback || ebook || {}).isbn;
+}
+
+/**
  * schema.org Book for a catalog entry. Unpublished books omit datePublished.
  * @param {{title: string, cover?: string}} work
- * @param {{slug: string, title: string, description: string, status: string, when?: string, ubl?: string|null}} book
+ * @param {{slug: string, editions?: {format: string, isbn?: string}[], description: string, status: string, when?: string, ubl?: string|null, blurb?: string, cover?: string}} book
  * @return {object}
  */
 function bookJsonLd(work, book) {
@@ -78,10 +90,11 @@ function bookJsonLd(work, book) {
       url: siteUrl,
     },
     url: siteUrl + '/author/' + book.slug,
-    description: book.description,
-    image: work.cover ? siteUrl + work.cover : undefined,
+    description: book.blurb || book.description,
+    image: book.cover || work.cover ? siteUrl + (book.cover || work.cover) : undefined,
     inLanguage: 'en',
     genre: work.kind === 'Trilogy' ? undefined : work.kind,
+    isbn: listedIsbn(book),
     isPartOf: {
       '@type': 'BookSeries',
       name: work.title,
@@ -89,9 +102,12 @@ function bookJsonLd(work, book) {
     },
   };
   if (book.ubl) {
+    const ebook = (book.editions || []).find((edition) => edition.format === 'Ebook' && edition.price);
     data.offers = {
       '@type': 'Offer',
       url: book.ubl,
+      priceCurrency: ebook ? 'USD' : undefined,
+      price: ebook ? ebook.price : undefined,
       availability: book.status === 'Preorder'
         ? 'https://schema.org/PreOrder'
         : 'https://schema.org/InStock',
@@ -124,6 +140,7 @@ function seriesJsonLd(work) {
       '@type': 'Book',
       name: book.title,
       url: siteUrl + '/author/' + book.slug,
+      isbn: listedIsbn(book),
     })),
   };
 }
