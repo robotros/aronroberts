@@ -18,9 +18,18 @@ export default function CharactersPage({slug}) {
       <h1>Meet the Characters</h1>
       <p className='work-subtitle'>{book.title}</p>
       {book.characters.map((character) => (
-        <article className='character' id={character.slug} key={character.slug}>
-          <h2>{character.name}</h2>
-          <p>{character.bio}</p>
+        <article
+          className={character.image ? 'character character-portrait' : 'character'}
+          id={character.slug}
+          key={character.slug}
+        >
+          {character.image ? (
+            <img src={character.image} alt={character.name + (character.role ? ', ' + character.role : '')} />
+          ) : null}
+          <div>
+            <h2>{character.name}</h2>
+            <p>{character.bio || character.role}</p>
+          </div>
         </article>
       ))}
       <p className='character-back'>

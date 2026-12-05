@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {works} from '../../content/books';
+import Cover from '../../components/author/Cover';
 
 export const metadata = {
   title: 'Author · Aron Roberts',
@@ -24,10 +25,7 @@ export default function AuthorHome() {
         {works.map((work) => (
           <li key={work.slug}>
             <Link href={'/author/' + work.slug}>
-              <span className={'jacket ' + work.jacket} aria-hidden='true'>
-                <span>{work.kind}</span>
-                <strong>{work.shortTitle}</strong>
-              </span>
+              <Cover work={work} />
               <span className='work-copy'>
                 <p className='author-kicker'>{work.status}</p>
                 <h2>{work.title}</h2>

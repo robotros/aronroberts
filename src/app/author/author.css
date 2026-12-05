@@ -128,6 +128,14 @@
   text-transform: none;
 }
 
+.cover {
+  display: block;
+  flex-shrink: 0;
+  width: 150px;
+  height: auto;
+  box-shadow: 8px 10px 0 rgba(28, 22, 18, 0.12);
+}
+
 .jacket-stone {
   background: #1c1915;
   color: #f3ecdf;
@@ -267,6 +275,20 @@
   margin: 0;
 }
 
+.character-portrait {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: center;
+}
+
+.character-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 8px 10px 0 rgba(28, 22, 18, 0.12);
+}
+
 .character-back {
   margin-top: 36px;
   padding-top: 18px;
@@ -346,8 +368,18 @@
     display: block;
   }
 
-  .jacket {
+  .jacket,
+  .cover {
     margin-bottom: 18px;
+  }
+
+  .character-portrait {
+    display: block;
+  }
+
+  .character-portrait img {
+    max-width: 280px;
+    margin-bottom: 16px;
   }
 
   .character h2 {

@@ -20,7 +20,9 @@ export default function BookPage({slug}) {
         <strong>{book.title}</strong>
       </div>
       <div>
-        <p className='author-kicker'>{work.shortTitle} · {book.status} · {book.when}</p>
+        <p className='author-kicker'>
+          {[work.shortTitle, book.status, book.when].filter(Boolean).join(' · ')}
+        </p>
         <h1>{book.title}</h1>
         <p className='author-lede'>{book.description}</p>
         <BookActions book={book} />

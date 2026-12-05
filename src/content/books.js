@@ -6,6 +6,7 @@ const works = [
     kind: 'Epic fantasy',
     status: 'Book 1 published',
     jacket: 'jacket-stone',
+    cover: '/covers/cities-of-stone.webp',
     summary: 'A world without sun or stars, where water belongs to the cities and so do the people who can find it.',
     books: [
       {
@@ -69,8 +70,62 @@ const works = [
     kind: 'Trilogy',
     status: 'To be published',
     jacket: 'jacket-continuity',
-    summary: 'A trilogy still ahead of publication. The books will be listed here as they are announced.',
-    books: [],
+    cover: '/covers/false-continuity.webp',
+    summary: 'A trilogy still ahead of publication. Book 1 is Deception Day.',
+    books: [
+      {
+        slug: 'deception-day',
+        title: 'Deception Day',
+        label: 'Book 1',
+        status: 'To be published',
+        description: 'Book 1 of False Continuity.',
+        ubl: null,
+        characters: [
+          {
+            slug: 'jessica-foster',
+            name: 'Jessica Foster',
+            role: 'Airport traveler',
+            image: '/covers/deception-day/jessica-foster.webp',
+          },
+          {
+            slug: 'samantha-shah',
+            name: 'Samantha Shah',
+            role: 'Finance professional',
+            image: '/covers/deception-day/samantha-shah.webp',
+          },
+          {
+            slug: 'matthew-reid',
+            name: 'Matthew Reid',
+            role: 'Defense officer',
+            image: '/covers/deception-day/matthew-reid.webp',
+          },
+          {
+            slug: 'christopher-walsh',
+            name: 'Christopher Walsh',
+            role: 'Government insider',
+            image: '/covers/deception-day/christopher-walsh.webp',
+          },
+          {
+            slug: 'hannah-lin',
+            name: 'Hannah Lin',
+            role: 'Teacher',
+            image: '/covers/deception-day/hannah-lin.webp',
+          },
+          {
+            slug: 'thomas-clarke',
+            name: 'Thomas Clarke',
+            role: 'Infrastructure worker',
+            image: '/covers/deception-day/thomas-clarke.webp',
+          },
+          {
+            slug: 'ava-moreau',
+            name: 'Ava Moreau',
+            role: 'Student',
+            image: '/covers/deception-day/ava-moreau.webp',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'chasing-clarity',

@@ -2,7 +2,7 @@ import WorkPage from '../../../components/author/WorkPage';
 
 export const metadata = {
   title: 'False Continuity · Aron Roberts',
-  description: 'False Continuity by Aron Roberts is still to be published.',
+  description: 'False Continuity by Aron Roberts is still to be published. Book 1 is Deception Day.',
 };
 
 /**
