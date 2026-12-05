@@ -14,7 +14,7 @@ class Bio extends Component {
   */
   render() {
     return (
-      <div className='container'>
+      <main className='profile'>
         <h1>A Life Worth Living</h1>
         {essays.map((essay) => (
           <section key={essay.slug}>
@@ -24,7 +24,7 @@ class Bio extends Component {
             ))}
           </section>
         ))}
-      </div>
+      </main>
     );
   }
 }

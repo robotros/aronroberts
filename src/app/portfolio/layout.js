@@ -1,5 +1,6 @@
 import Head from '../../components/Head';
 import Foot from '../../components/Foot';
+import './portfolio.css';
 
 const nav = [
   {path: '/portfolio', label: 'Portfolio'},
@@ -9,13 +10,13 @@ const nav = [
 ];
 
 const social = [
-  {url: 'https://www.linkedin.com/in/aronroberts'},
-  {url: 'https://github.com/robotros'},
+  {url: 'https://www.linkedin.com/in/aronroberts', label: 'LinkedIn'},
+  {url: 'https://github.com/robotros', label: 'GitHub'},
 ];
 
 export const metadata = {
-  title: 'Technical portfolio · Aron Roberts',
-  description: 'Aron Roberts is a innovator in the technology space with over 10 years of experience in corperate Information Technology.',
+  title: 'IT Applications Leader · Aron Roberts',
+  description: 'Aron Roberts is Information Technology Application Manager at Vytalogy Wellness, leading ERP programs and enterprise application adoption.',
 };
 
 /**

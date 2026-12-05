@@ -17,8 +17,8 @@ export default function GatePage() {
           <img className='gate-tech-photo' src='/img/banner.jpg' alt='' />
           <div className='gate-card-copy'>
             <p className='gate-index'>01</p>
-            <h2>Technical portfolio</h2>
-            <p>Projects, credentials, and the engineering work.</p>
+            <h2>IT leadership</h2>
+            <p>ERP programs, application leadership, and credentials.</p>
             <span className='gate-enter'>Enter the portfolio</span>
           </div>
         </Link>
