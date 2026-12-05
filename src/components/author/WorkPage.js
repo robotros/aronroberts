@@ -19,6 +19,13 @@ export default function WorkPage({slug}) {
         <h1>{work.title}</h1>
         {work.subtitle ? <p className='work-subtitle'>{work.subtitle}</p> : null}
         <p className='author-lede'>{work.summary}</p>
+        {work.arc ? (
+          <p className='book-actions'>
+            <a className='arc-link' href={work.arc} target='_blank' rel='noopener noreferrer'>
+              Join the ARC team
+            </a>
+          </p>
+        ) : null}
         {work.books.length > 0 ? (
           <ol className='book-list'>
             {work.books.map((book) => (

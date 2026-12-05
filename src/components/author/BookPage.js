@@ -32,7 +32,7 @@ export default function BookPage({slug}) {
         </p>
         <h1>{book.title}</h1>
         <p className='author-lede'>{book.description}</p>
-        <BookActions book={book} />
+        <BookActions book={book} arc={work.arc} />
         <nav className='essay-turn' aria-label='Series'>
           <Link href={'/author/' + work.slug}>{work.shortTitle}</Link>
           <Link href='/author'>All books</Link>
