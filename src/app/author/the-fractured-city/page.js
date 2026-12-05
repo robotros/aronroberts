@@ -6,7 +6,7 @@ export const metadata = pageMeta({
   title: 'The Fractured City · Aron Roberts',
   description: 'The Fractured City, book one of the Cities of Stone saga, by Aron Roberts. Published December 21, 2025.',
   path: '/author/the-fractured-city',
-  image: '/covers/cities-of-stone.webp',
+  image: '/covers/the-fractured-city.webp',
 });
 
 /**

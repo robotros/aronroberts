@@ -15,11 +15,19 @@ export default function BookPage({slug}) {
     return null;
   }
   const {work, book} = found;
+  const cover = book.cover || work.cover;
+  const paragraphs = book.longDescription || [book.description];
+  const isbn = book.isbn
+    ? [
+      book.isbn.paperback ? 'Paperback ' + book.isbn.paperback : null,
+      book.isbn.ebook ? 'Ebook ' + book.isbn.ebook : null,
+    ].filter(Boolean).join(' · ')
+    : null;
   return (
     <article className='work'>
       <JsonLd data={bookJsonLd(work, book)} />
-      {work.cover ? (
-        <img className='cover' src={work.cover} alt={book.title + ' cover'} />
+      {cover ? (
+        <img className='cover' src={cover} alt={book.title + ' cover'} />
       ) : (
         <div className={'jacket ' + work.jacket} aria-hidden='true'>
           <span>{book.label}</span>
@@ -31,7 +39,10 @@ export default function BookPage({slug}) {
           {[work.shortTitle, book.status, book.when].filter(Boolean).join(' · ')}
         </p>
         <h1>{book.title}</h1>
-        <p className='author-lede'>{book.description}</p>
+        {paragraphs.map((paragraph) => (
+          <p className='author-lede' key={paragraph.slice(0, 48)}>{paragraph}</p>
+        ))}
+        {isbn ? <p className='book-isbn'>ISBN {isbn}</p> : null}
         <BookActions book={book} arc={work.arc} />
         <nav className='essay-turn' aria-label='Series'>
           <Link href={'/author/' + work.slug}>{work.shortTitle}</Link>

@@ -6,7 +6,7 @@ export const metadata = pageMeta({
   title: 'Deception Day · Aron Roberts',
   description: 'Deception Day, book one of False Continuity, by Aron Roberts.',
   path: '/author/deception-day',
-  image: '/covers/false-continuity.webp',
+  image: '/covers/deception-day.webp',
 });
 
 /**

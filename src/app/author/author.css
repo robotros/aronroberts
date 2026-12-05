@@ -226,6 +226,28 @@
   border-top: 1px solid rgba(183, 154, 122, 0.35);
 }
 
+.book-entry {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.book-cover {
+  display: block;
+  width: 110px;
+  height: auto;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.35);
+}
+
+.book-isbn {
+  margin: 18px 0 0;
+  color: #b79a7a;
+  font-family: Cinzel, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
 .book-list h2 {
   margin: 6px 0 8px;
   color: #e6d8c4;
@@ -412,8 +434,13 @@
   }
 
   .jacket,
-  .cover {
+  .cover,
+  .book-cover {
     margin-bottom: 18px;
+  }
+
+  .book-entry {
+    display: block;
   }
 
   .character-portrait {

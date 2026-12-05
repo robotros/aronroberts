@@ -51,13 +51,14 @@ function bookJsonLd(work, book) {
       url: siteUrl,
     },
     url: siteUrl + '/author/' + book.slug,
-    description: book.description,
-    image: work.cover ? siteUrl + work.cover : undefined,
+    description: book.blurb || book.description,
+    image: book.cover || work.cover ? siteUrl + (book.cover || work.cover) : undefined,
     isPartOf: {
       '@type': 'BookSeries',
       name: work.title,
     },
     sameAs: book.ubl || undefined,
+    isbn: book.isbn && (book.isbn.paperback || book.isbn.ebook) || undefined,
   };
   if (book.status === 'Published' && book.when) {
     const parsed = new Date(book.when);
