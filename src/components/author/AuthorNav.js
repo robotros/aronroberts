@@ -10,7 +10,7 @@ const links = [
     label: 'Cities of Stone',
     also: ['/author/the-fractured-city', '/author/the-unbroken-keep'],
   },
-  {href: '/author/freedom-day', label: 'Freedom Day'},
+  {href: '/author/false-continuity', label: 'False Continuity'},
   {href: '/author/chasing-clarity', label: 'Chasing Clarity'},
 ];
 

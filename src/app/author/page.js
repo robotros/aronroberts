@@ -3,7 +3,7 @@ import {works} from '../../content/books';
 
 export const metadata = {
   title: 'Author · Aron Roberts',
-  description: 'Books by Aron Roberts: The Cities of Stone Saga, the Freedom Day Trilogy, and Chasing Clarity.',
+  description: 'Books by Aron Roberts: The Cities of Stone Saga, False Continuity, and Chasing Clarity.',
 };
 
 /**
@@ -17,7 +17,7 @@ export default function AuthorHome() {
       <h1>Published, and still to come.</h1>
       <p className='author-lede'>
         Aron Roberts is a technologist, storyteller, and lifelong reader.
-        The Cities of Stone saga is underway. The Freedom Day Trilogy and
+        The Cities of Stone saga is underway. False Continuity and
         Chasing Clarity are still to be published.
       </p>
       <ol className='author-list'>
