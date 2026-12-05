@@ -23,10 +23,9 @@ export default function WorkPage({slug}) {
       ])} />
       <Cover work={work} named />
       <div>
-        <p className='author-kicker'>{work.status}</p>
         <h1>{work.title}</h1>
         {work.subtitle ? <p className='work-subtitle'>{work.subtitle}</p> : null}
-        <p className='author-lede'>{work.summary}</p>
+        {work.summary ? <p className='author-lede'>{work.summary}</p> : null}
         {work.arc ? (
           <p className='book-actions'>
             <a className='arc-link' href={work.arc} target='_blank' rel='noopener noreferrer'>
@@ -43,7 +42,9 @@ export default function WorkPage({slug}) {
                 ) : null}
                 <div>
                   <p className='author-kicker'>
-                    {[book.label, book.status, book.when].filter(Boolean).join(' · ')}
+                    {[book.label, book.status, book.when]
+                      .filter((part) => part && part.toLowerCase() !== 'to be published')
+                      .join(' · ')}
                   </p>
                   <h2><Link href={'/author/' + book.slug}>{book.title}</Link></h2>
                   <p>{book.blurb || book.description}</p>

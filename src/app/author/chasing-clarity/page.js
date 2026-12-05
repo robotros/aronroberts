@@ -4,7 +4,7 @@ import {pageMeta} from '../../../lib/site';
 
 export const metadata = pageMeta({
   title: 'Chasing Clarity · Aron Roberts',
-  description: 'Chasing Clarity: A Memoir of a clouded mind, still to be published.',
+  description: 'Chasing Clarity: A Memoir of a clouded mind.',
   path: '/author/chasing-clarity',
 });
 
