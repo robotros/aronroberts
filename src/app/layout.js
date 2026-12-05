@@ -12,7 +12,14 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
   ...home,
   authors: [{name: 'Aron Roberts', url: siteUrl}],
-  icons: {icon: '/favicon.ico'},
+  icons: {
+    icon: [
+      {url: '/favicon.ico'},
+      {url: '/icon-192.png', sizes: '192x192', type: 'image/png'},
+      {url: '/icon-512.png', sizes: '512x512', type: 'image/png'},
+    ],
+    apple: {url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png'},
+  },
   robots: {index: true, follow: true},
 };
 
