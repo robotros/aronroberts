@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import {bookBySlug} from '../../content/books';
+import {bookJsonLd} from '../../lib/site';
+import JsonLd from '../JsonLd';
 import BookActions from './BookActions';
 
 /**
@@ -15,8 +17,9 @@ export default function BookPage({slug}) {
   const {work, book} = found;
   return (
     <article className='work'>
+      <JsonLd data={bookJsonLd(work, book)} />
       {work.cover ? (
-        <img className='cover' src={work.cover} alt='' />
+        <img className='cover' src={work.cover} alt={book.title + ' cover'} />
       ) : (
         <div className={'jacket ' + work.jacket} aria-hidden='true'>
           <span>{book.label}</span>

@@ -1,9 +1,13 @@
 import CharactersPage from '../../../../components/author/CharactersPage';
 
-export const metadata = {
+import {pageMeta} from '../../../../lib/site';
+
+export const metadata = pageMeta({
   title: 'Meet the Characters — The Fractured City · Aron Roberts',
   description: 'Ash, Edda, and Ren, from The Fractured City.',
-};
+  path: '/author/the-fractured-city/characters',
+  image: '/covers/cities-of-stone.webp',
+});
 
 /**
  * @return {import('react').ReactElement}

@@ -1,5 +1,6 @@
 import Head from '../../components/Head';
 import Foot from '../../components/Foot';
+import {pageMeta} from '../../lib/site';
 import './portfolio.css';
 
 const nav = [
@@ -14,10 +15,11 @@ const social = [
   {url: 'https://github.com/robotros', label: 'GitHub'},
 ];
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'IT Applications Leader · Aron Roberts',
   description: 'Aron Roberts is Information Technology Application Manager at Vytalogy Wellness, leading ERP programs and systems and AI adoption on Microsoft Fabric, Power Automate, and Copilot.',
-};
+  path: '/portfolio',
+});
 
 /**
  * Existing portfolio chrome: navbar, footer, and Bootstrap behavior.

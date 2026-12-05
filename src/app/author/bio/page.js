@@ -1,9 +1,11 @@
 import {bio} from '../../../content/bio';
+import {pageMeta} from '../../../lib/site';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Bio · Aron Roberts',
-  description: 'Aron Roberts is an IT applications manager and fiction author.',
-};
+  description: 'Aron Roberts is an IT applications manager and fiction author. He grew up in Whittier, California.',
+  path: '/author/bio',
+});
 
 /**
  * Author-site bio, the same text as the portfolio bio.

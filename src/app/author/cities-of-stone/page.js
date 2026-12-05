@@ -1,9 +1,13 @@
 import WorkPage from '../../../components/author/WorkPage';
 
-export const metadata = {
+import {pageMeta} from '../../../lib/site';
+
+export const metadata = pageMeta({
   title: 'The Cities of Stone Saga · Aron Roberts',
   description: 'The Fractured City is published. The Unbroken Keep is available for preorder.',
-};
+  path: '/author/cities-of-stone',
+  image: '/covers/cities-of-stone.webp',
+});
 
 /**
  * @return {import('react').ReactElement}
