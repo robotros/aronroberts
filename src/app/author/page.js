@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import {works} from '../../content/books';
 import Cover from '../../components/author/Cover';
+import {pageMeta} from '../../lib/site';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'Author · Aron Roberts',
   description: 'Books by Aron Roberts: The Cities of Stone Saga, False Continuity, and Chasing Clarity.',
-};
+  path: '/author',
+  image: '/covers/cities-of-stone.webp',
+});
 
 /**
  * Author homepage: published and forthcoming books.
@@ -14,6 +17,7 @@ export const metadata = {
 export default function AuthorHome() {
   return (
     <main className='author-home'>
+      <h1 className='visually-hidden'>Books by Aron Roberts</h1>
       <p className='author-kicker'>Author</p>
       <p className='author-lede'>
         Aron Roberts is a technologist, storyteller, and lifelong reader.
