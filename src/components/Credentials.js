@@ -1,27 +1,43 @@
-'use client';
-
-import React, {Component} from 'react';
+import {credentials, profile} from '../content/leadership';
 
 /**
-* React Component to Render Aron Roberts Bio
-* @author [Aron Roberts](https://github.com/robotros)
-*/
-class Credentials extends Component {
-  state ={ }
-  /**
-  * Render Component into html
-  * @return {Component} html
-  */
-  render() {
-    return (
-      <div className='container'>
-        <h1>Why should I trust you?</h1>
-        <p>Aside from a B.S. in Computer Science, Aron Roberts has many industry recognized certificates and Credentials.
-        You can view a majority of these on his linked in profile.
-        </p>
-      </div>
-    );
-  }
+ * Education and certificates from the public LinkedIn record.
+ * @return {import('react').ReactElement}
+ */
+export default function Credentials() {
+  return (
+    <main className='profile'>
+      <p className='profile-kicker'>Credentials</p>
+      <h1>Education and certificates</h1>
+      <p className='profile-summary'>
+        A computer science degree, a front-end nanodegree, and the certificates
+        that still sit behind the ERP and application work.
+      </p>
+      <section className='profile-section' aria-labelledby='education-heading'>
+        <h2 id='education-heading'>Education</h2>
+        <ul className='credential-list'>
+          {credentials.education.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.org}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className='profile-section' aria-labelledby='certificates-heading'>
+        <h2 id='certificates-heading'>Certificates</h2>
+        <ul className='credential-list'>
+          {credentials.certificates.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.org}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <p className='profile-more'>
+        <a href={profile.linkedin}>Full record on LinkedIn</a>
+      </p>
+    </main>
+  );
 }
-
-export default Credentials;

@@ -1,7 +1,7 @@
-import Credentials from '../../components/Credentials';
+import Credentials from '../../../components/Credentials';
 
 /**
- * Credentials route, previously path `/Credentials`.
+ * Portfolio credentials route.
  * @return {import('react').ReactElement}
  */
 export default function CredentialsPage() {

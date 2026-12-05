@@ -11,10 +11,10 @@ import PropTypes from 'prop-types';
 */
 function NavLink({L}) {
   const pathname = usePathname();
-  const className = pathname === L.path ? 'nav-link active' : 'nav-link';
+  const className = pathname === L.path ? 'is-current' : undefined;
   return (
-    <li className='nav-item'>
-      <Link href={L.path} className={className}>
+    <li>
+      <Link href={L.path} className={className} aria-current={className ? 'page' : undefined}>
         {L.label}
       </Link>
     </li>

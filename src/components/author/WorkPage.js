@@ -1,0 +1,49 @@
+import Link from 'next/link';
+import {workBySlug} from '../../content/books';
+import BookActions from './BookActions';
+import Cover from './Cover';
+
+/**
+ * One published or forthcoming work.
+ * @param {{slug: string}} props
+ * @return {import('react').ReactElement}
+ */
+export default function WorkPage({slug}) {
+  const found = workBySlug(slug);
+  const {work, previous, next} = found;
+  return (
+    <article className='work'>
+      <Cover work={work} named />
+      <div>
+        <p className='author-kicker'>{work.status}</p>
+        <h1>{work.title}</h1>
+        {work.subtitle ? <p className='work-subtitle'>{work.subtitle}</p> : null}
+        <p className='author-lede'>{work.summary}</p>
+        {work.books.length > 0 ? (
+          <ol className='book-list'>
+            {work.books.map((book) => (
+              <li key={book.title}>
+                <p className='author-kicker'>
+                  {[book.label, book.status, book.when].filter(Boolean).join(' · ')}
+                </p>
+                <h2><Link href={'/author/' + book.slug}>{book.title}</Link></h2>
+                <p>{book.description}</p>
+                <BookActions book={book} />
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        <nav className='essay-turn' aria-label='More books'>
+          {previous ? (
+            <Link href={'/author/' + previous.slug}>{previous.shortTitle}</Link>
+          ) : <span />}
+          {next ? (
+            <Link href={'/author/' + next.slug}>{next.shortTitle}</Link>
+          ) : (
+            <Link href='/author'>All books</Link>
+          )}
+        </nav>
+      </div>
+    </article>
+  );
+}
