@@ -18,7 +18,7 @@ export default function GatePage() {
           <div className='gate-card-copy'>
             <p className='gate-index'>01</p>
             <h2>IT leadership</h2>
-            <p>ERP programs, application leadership, and credentials.</p>
+            <p>ERP programs, systems and AI adoption, and credentials.</p>
             <span className='gate-enter'>Enter the portfolio</span>
           </div>
         </Link>

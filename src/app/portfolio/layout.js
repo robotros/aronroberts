@@ -16,7 +16,7 @@ const social = [
 
 export const metadata = {
   title: 'IT Applications Leader · Aron Roberts',
-  description: 'Aron Roberts is Information Technology Application Manager at Vytalogy Wellness, leading ERP programs and enterprise application adoption.',
+  description: 'Aron Roberts is Information Technology Application Manager at Vytalogy Wellness, leading ERP programs and systems and AI adoption on Microsoft Fabric, Power Automate, and Copilot.',
 };
 
 /**

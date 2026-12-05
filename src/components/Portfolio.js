@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {profile, focus, programs, roles} from '../content/leadership';
+import {profile, focus, adoption, programs, roles} from '../content/leadership';
 
 /**
  * IT leadership portfolio drawn from the public LinkedIn record.
@@ -30,8 +30,20 @@ export default function Portfolio() {
         </ul>
       </section>
 
+      <section className='profile-section' aria-labelledby='adoption-heading'>
+        <h2 id='adoption-heading'>Systems &amp; AI adoption</h2>
+        <ul className='focus-list'>
+          {adoption.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className='profile-section' aria-labelledby='programs-heading'>
-        <h2 id='programs-heading'>ERP and adoption</h2>
+        <h2 id='programs-heading'>ERP programs</h2>
         <ol className='program-list'>
           {programs.map((item) => (
             <li key={item.title}>

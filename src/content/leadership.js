@@ -6,7 +6,7 @@ const profile = {
   place: 'Whittier, California',
   linkedin: 'https://www.linkedin.com/in/aronroberts',
   github: 'https://github.com/robotros',
-  summary: 'Information Technology Application Manager at Vytalogy Wellness, with more than ten years in enterprise resource planning. He leads the lifecycle of enterprise applications, the ERP programs behind Jarrow and Natrol, and the integrations that move warehouse and finance work onto those systems.',
+  summary: 'Information Technology Application Manager at Vytalogy Wellness, with more than ten years in enterprise resource planning. He leads the lifecycle of enterprise applications, ERP programs for Jarrow and Natrol, and systems and AI adoption on Microsoft Fabric, Power Automate, and Copilot.',
 };
 
 const focus = [
@@ -19,8 +19,23 @@ const focus = [
     text: 'Led the 2025 move of the Jarrow brand from Infor M3 to SAP ECC 6.0, and earlier Infor M3 and Dynamics GP programs.',
   },
   {
-    title: 'System adoption',
-    text: 'Takes warehouse platforms, EDI, APIs, and cloud mail from a project plan into the way people actually work.',
+    title: 'Systems & AI adoption',
+    text: 'Microsoft Fabric, Power Automate, and Copilot, put into the way the business works.',
+  },
+];
+
+const adoption = [
+  {
+    title: 'Microsoft Fabric',
+    text: 'Data platform in the systems and AI adoption work.',
+  },
+  {
+    title: 'Power Automate',
+    text: 'Workflow automation across business applications.',
+  },
+  {
+    title: 'Microsoft Copilot',
+    text: 'AI assistant adopted with the Microsoft application stack.',
   },
 ];
 
@@ -114,4 +129,4 @@ const credentials = {
   ],
 };
 
-export {profile, focus, programs, roles, credentials};
+export {profile, focus, adoption, programs, roles, credentials};
