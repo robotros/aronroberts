@@ -88,6 +88,13 @@
   line-height: 1.55;
 }
 
+.profile .bio-copy p {
+  max-width: 42rem;
+  margin: 18px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
 .profile-actions,
 .profile-more {
   display: flex;

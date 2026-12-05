@@ -1,32 +1,19 @@
-'use client';
-
-import React, {Component} from 'react';
-import {essays} from '../content/essays';
+import {bio} from '../content/bio';
 
 /**
-* React Component to Render Aron Roberts Bio
-* @author [Aron Roberts](https://github.com/robotros)
-*/
-class Bio extends Component {
-  /**
-  * Render Component into html
-  * @return {Component} html
-  */
-  render() {
-    return (
-      <main className='profile'>
-        <h1>A Life Worth Living</h1>
-        {essays.map((essay) => (
-          <section key={essay.slug}>
-            <h2>{essay.title}</h2>
-            {essay.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
-          </section>
+ * Portfolio bio.
+ * @return {import('react').ReactElement}
+ */
+export default function Bio() {
+  return (
+    <main className='profile'>
+      <p className='profile-kicker'>Bio</p>
+      <h1>Aron Roberts</h1>
+      <div className='bio-copy'>
+        {bio.map((paragraph) => (
+          <p key={paragraph.slice(0, 24)}>{paragraph}</p>
         ))}
-      </main>
-    );
-  }
+      </div>
+    </main>
+  );
 }
-
-export default Bio;

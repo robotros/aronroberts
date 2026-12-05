@@ -16,6 +16,7 @@ const links = [
     also: ['/author/deception-day'],
   },
   {href: '/author/chasing-clarity', label: 'Chasing Clarity'},
+  {href: '/author/bio', label: 'Bio'},
 ];
 
 /**

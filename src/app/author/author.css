@@ -110,6 +110,14 @@
   line-height: 1.6;
 }
 
+.author-home .bio-copy {
+  max-width: 40rem;
+}
+
+.author-home .bio-copy p {
+  margin: 0 0 22px;
+}
+
 .work-subtitle {
   margin: -8px 0 16px;
   color: #b79a7a;
