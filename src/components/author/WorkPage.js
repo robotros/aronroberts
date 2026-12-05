@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {workBySlug} from '../../content/books';
+import BookActions from './BookActions';
 
 /**
  * One published or forthcoming work.
@@ -25,11 +26,9 @@ export default function WorkPage({slug}) {
             {work.books.map((book) => (
               <li key={book.title}>
                 <p className='author-kicker'>{book.label} · {book.status} · {book.when}</p>
-                <h2>{book.title}</h2>
+                <h2><Link href={'/author/' + book.slug}>{book.title}</Link></h2>
                 <p>{book.description}</p>
-                <a href={book.href} target='_blank' rel='noopener noreferrer'>
-                  {book.linkLabel}
-                </a>
+                <BookActions book={book} />
               </li>
             ))}
           </ol>

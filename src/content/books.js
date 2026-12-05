@@ -1,9 +1,3 @@
-const smashwords = {
-  fracturedCity: 'https://www.smashwords.com/books/view/1696735',
-  unbrokenKeep: 'https://www.smashwords.com/books/view/2155734',
-  series: 'https://www.smashwords.com/books/byseries/124953',
-};
-
 const works = [
   {
     slug: 'cities-of-stone',
@@ -15,22 +9,56 @@ const works = [
     summary: 'A world without sun or stars, where water belongs to the cities and so do the people who can find it.',
     books: [
       {
+        slug: 'the-fractured-city',
         title: 'The Fractured City',
         label: 'Book 1',
         status: 'Published',
         when: 'December 21, 2025',
         description: 'In a world without sun or stars, water belongs to the cities, and so do the people who can find it. When a hunted dreamer follows a trail of ancient stone, a soldier and a scavenger are drawn into a struggle over the truth beneath the walls.',
-        href: smashwords.fracturedCity,
-        linkLabel: 'Read on Smashwords',
+        ubl: null,
+        characters: [
+          {
+            slug: 'ash',
+            name: 'Ash',
+            bio: 'Ash has learned to stay unnoticed in a city that hunts people marked by their dreams. An onyx plate he has carried since childhood, and visions of a ruined white city, make that harder.',
+          },
+          {
+            slug: 'edda',
+            name: 'Edda',
+            bio: 'Edda is a soldier of the Order, sent after a missing marked person. She was shaped by the same Order that destroyed her childhood.',
+          },
+          {
+            slug: 'ren',
+            name: 'Ren',
+            bio: 'Ren has made a living in the wasteland by taking no side. Neutrality has a price when patrols turn on the people around him.',
+          },
+        ],
       },
       {
+        slug: 'the-unbroken-keep',
         title: 'The Unbroken Keep',
         label: 'Book 2',
         status: 'Preorder',
         when: 'June 1, 2027',
         description: 'After Onyx falls, refugees reach Granite Keep, where children are tested at the gate and taken beneath the stone. Ash enters to find a boy from his recurring visions. Edda knows the fortress. Ren knows how its gates can be bought. Their rescue may cost an entire city its water.',
-        href: smashwords.unbrokenKeep,
-        linkLabel: 'Preorder on Smashwords',
+        ubl: null,
+        characters: [
+          {
+            slug: 'ash',
+            name: 'Ash',
+            bio: 'After Onyx falls, Ash goes into Granite Keep looking for a boy from his visions. The gate tests the children who reach it and takes some of them beneath the stone.',
+          },
+          {
+            slug: 'edda',
+            name: 'Edda',
+            bio: 'Edda knows the fortress. Getting anyone out is not the same as knowing how the keep is held.',
+          },
+          {
+            slug: 'ren',
+            name: 'Ren',
+            bio: 'Ren knows how the gates of Granite Keep can be bought. The rescue in front of him may cost a city its water.',
+          },
+        ],
       },
     ],
   },
@@ -73,4 +101,18 @@ function workBySlug(slug) {
   };
 }
 
-export {works, workBySlug, smashwords};
+/**
+ * @param {string} slug
+ * @return {{work: object, book: object}|null}
+ */
+function bookBySlug(slug) {
+  for (const work of works) {
+    const book = work.books.find((item) => item.slug === slug);
+    if (book) {
+      return {work, book};
+    }
+  }
+  return null;
+}
+
+export {works, workBySlug, bookBySlug};

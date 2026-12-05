@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import {bookBySlug} from '../../content/books';
+
+/**
+ * Character portraits for one book.
+ * @param {{slug: string}} props
+ * @return {import('react').ReactElement|null}
+ */
+export default function CharactersPage({slug}) {
+  const found = bookBySlug(slug);
+  if (!found || !found.book.characters || found.book.characters.length === 0) {
+    return null;
+  }
+  const {work, book} = found;
+  return (
+    <article className='author-home characters'>
+      <p className='author-kicker'>{work.title} · {book.label}</p>
+      <h1>Meet the Characters</h1>
+      <p className='work-subtitle'>{book.title}</p>
+      {book.characters.map((character) => (
+        <article className='character' id={character.slug} key={character.slug}>
+          <h2>{character.name}</h2>
+          <p>{character.bio}</p>
+        </article>
+      ))}
+      <p className='character-back'>
+        <Link href={'/author/' + book.slug}>Back to {book.title}</Link>
+      </p>
+    </article>
+  );
+}

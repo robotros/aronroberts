@@ -21,7 +21,6 @@ class Project extends Component {
         <h4>{this.props.proj.name}</h4>
         <ul>
           <li><a href={this.props.proj.github}>github</a></li>
-          <li><a href={this.props.proj.url}>live</a></li>
         </ul>
       </div>
     );

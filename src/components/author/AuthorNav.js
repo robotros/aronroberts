@@ -5,7 +5,11 @@ import {usePathname} from 'next/navigation';
 
 const links = [
   {href: '/author', label: 'Books'},
-  {href: '/author/cities-of-stone', label: 'Cities of Stone'},
+  {
+    href: '/author/cities-of-stone',
+    label: 'Cities of Stone',
+    also: ['/author/the-fractured-city', '/author/the-unbroken-keep'],
+  },
   {href: '/author/freedom-day', label: 'Freedom Day'},
   {href: '/author/chasing-clarity', label: 'Chasing Clarity'},
 ];
@@ -21,7 +25,8 @@ export default function AuthorNav() {
       {links.map((link) => {
         const current = link.href === '/author'
           ? pathname === '/author'
-          : pathname.startsWith(link.href);
+          : pathname.startsWith(link.href)
+            || (link.also || []).some((prefix) => pathname.startsWith(prefix));
         return (
           <Link
             key={link.href}
