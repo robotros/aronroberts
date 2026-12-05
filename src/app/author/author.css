@@ -240,12 +240,18 @@
   box-shadow: 0 12px 22px rgba(0, 0, 0, 0.35);
 }
 
-.book-isbn {
+.book-editions {
   margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
   color: #b79a7a;
   font-family: Cinzel, "Times New Roman", serif;
   font-size: 13px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+}
+
+.book-editions li {
+  margin: 0 0 6px;
 }
 
 .book-list h2 {

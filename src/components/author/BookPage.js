@@ -17,12 +17,7 @@ export default function BookPage({slug}) {
   const {work, book} = found;
   const cover = book.cover || work.cover;
   const paragraphs = book.longDescription || [book.description];
-  const isbn = book.isbn
-    ? [
-      book.isbn.paperback ? 'Paperback ' + book.isbn.paperback : null,
-      book.isbn.ebook ? 'Ebook ' + book.isbn.ebook : null,
-    ].filter(Boolean).join(' · ')
-    : null;
+  const editions = book.editions || [];
   return (
     <article className='work'>
       <JsonLd data={bookJsonLd(work, book)} />
@@ -42,7 +37,17 @@ export default function BookPage({slug}) {
         {paragraphs.map((paragraph) => (
           <p className='author-lede' key={paragraph.slice(0, 48)}>{paragraph}</p>
         ))}
-        {isbn ? <p className='book-isbn'>ISBN {isbn}</p> : null}
+        {editions.length > 0 ? (
+          <ul className='book-editions'>
+            {editions.map((edition) => (
+              <li key={edition.format}>
+                {edition.format}
+                {edition.price ? ' $' + edition.price : ''}
+                {edition.isbn ? ' · ISBN ' + edition.isbn : ''}
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <BookActions book={book} arc={work.arc} />
         <nav className='essay-turn' aria-label='Series'>
           <Link href={'/author/' + work.slug}>{work.shortTitle}</Link>

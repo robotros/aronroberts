@@ -27,10 +27,11 @@ const works = [
           'A scavenger, navigating the dangerous in-between of Remnant control and Dustborn defiance, is thrust into the growing storm. His pragmatism is tested as choices ripple outward, drawing him deeper into the conflict.',
           'As their paths converge, the Remnants\' control begins to falter. Factions clash over water and power, rebellion stirs in the wastelands, and myths bleed into reality. At the center of it all lies the Wanderer and the secrets of the Marble City, a place whose fall holds the key to the world\'s fractured state.',
         ],
-        isbn: {
-          paperback: '9798231864744',
-          ebook: '9798227436054',
-        },
+        editions: [
+          {format: 'Ebook', price: '2.99', isbn: '979-8-22-743605-4'},
+          {format: 'Paperback', price: '19.99', isbn: '979-8-23-186474-4'},
+          {format: 'Audiobook', price: '19.99', isbn: '978-0-46-610111-4'},
+        ],
         ubl: 'https://books2read.com/u/bzOQN2',
         characters: [
           {
@@ -65,9 +66,10 @@ const works = [
           'Inside the walls, a ledger reduces children to entries, a hidden room conceals the work they perform, and the stone beneath the lake strains under more than the city admits. Ash must learn what holds Granite upright before taking anyone off the stone. Edda must decide what she can put in a record without becoming part of the system that writes it. Ren must choose how much of his livelihood and his hard-won trust he can spend.',
           'Their mission is not merely to get in. It is to find a way out that does not destroy everyone still inside. In a world where a city\'s survival depends on hands it refuses to name, rescue is only the beginning of the price.',
         ],
-        isbn: {
-          paperback: '9798235907188',
-        },
+        editions: [
+          {format: 'Ebook', price: '4.99', isbn: '979-8-23-796391-5'},
+          {format: 'Paperback', price: '22.99', isbn: '979-8-23-590718-8'},
+        ],
         ubl: 'https://books2read.com/u/5O2k56',
         characters: [
           {

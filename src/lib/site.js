@@ -35,9 +35,21 @@ function pageMeta({title, description, path, image}) {
 }
 
 /**
+ * Paperback ISBN when the sales sheet lists one, otherwise the ebook ISBN.
+ * @param {{editions?: {format: string, isbn?: string}[]}} book
+ * @return {string|undefined}
+ */
+function listedIsbn(book) {
+  const editions = book.editions || [];
+  const paperback = editions.find((edition) => edition.format === 'Paperback' && edition.isbn);
+  const ebook = editions.find((edition) => edition.format === 'Ebook' && edition.isbn);
+  return (paperback || ebook || {}).isbn;
+}
+
+/**
  * schema.org Book for a catalog entry. Unpublished books omit datePublished.
  * @param {{title: string, cover?: string}} work
- * @param {{slug: string, title: string, description: string, status: string, when?: string, ubl?: string|null}} book
+ * @param {{slug: string, editions?: {format: string, isbn?: string}[], description: string, status: string, when?: string, ubl?: string|null, blurb?: string, cover?: string}} book
  * @return {object}
  */
 function bookJsonLd(work, book) {
@@ -58,7 +70,7 @@ function bookJsonLd(work, book) {
       name: work.title,
     },
     sameAs: book.ubl || undefined,
-    isbn: book.isbn && (book.isbn.paperback || book.isbn.ebook) || undefined,
+    isbn: listedIsbn(book),
   };
   if (book.status === 'Published' && book.when) {
     const parsed = new Date(book.when);
