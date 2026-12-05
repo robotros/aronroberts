@@ -16,7 +16,7 @@ const focus = [
   },
   {
     title: 'ERP programs',
-    text: 'Has led Infor M3, SAP, and Dynamics GP work from implementation into the day-to-day run of the business.',
+    text: 'Led the 2025 move of the Jarrow brand from Infor M3 to SAP ECC 6.0, and earlier Infor M3 and Dynamics GP programs.',
   },
   {
     title: 'System adoption',
@@ -26,9 +26,14 @@ const focus = [
 
 const programs = [
   {
-    years: '2022–present',
+    years: '2025',
+    title: 'Jarrow migration to SAP ECC 6.0',
+    text: 'Migrated the Jarrow brand from Infor M3 to SAP ECC 6.0.',
+  },
+  {
+    years: '2022–2024',
     title: 'Avectous WMS with ERP',
-    text: 'Connected Avectous WMS to SAP 6.0 and Infor M3 for Jarrow and Natrol, using legacy EDI and current APIs.',
+    text: 'Connected Avectous WMS to SAP ECC 6.0 and Infor M3 for Jarrow and Natrol, using legacy EDI and current APIs.',
   },
   {
     years: '2017–2018',
