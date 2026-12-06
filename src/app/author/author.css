@@ -254,6 +254,10 @@
   margin: 0 0 6px;
 }
 
+.series-page h1 {
+  color: #b66e3b;
+}
+
 .book-list h2 {
   margin: 6px 0 8px;
   color: #e6d8c4;
@@ -261,6 +265,11 @@
   font-size: 28px;
   font-weight: 500;
   letter-spacing: 0.04em;
+}
+
+.series-page .book-list h2,
+.series-page .book-list h2 a {
+  color: #e4b56a;
 }
 
 .book-list h2 a {
@@ -274,8 +283,10 @@
 }
 
 .book-list h2 a:hover,
-.book-list h2 a:focus-visible {
-  color: #b66e3b;
+.book-list h2 a:focus-visible,
+.series-page .book-list h2 a:hover,
+.series-page .book-list h2 a:focus-visible {
+  color: #f3e6d4;
 }
 
 .book-actions {
