@@ -203,11 +203,17 @@
 
 .author-list h2 {
   margin: 6px 0 8px;
-  color: #e6d8c4;
+  color: #b66e3b;
   font-family: Cinzel, "Times New Roman", serif;
-  font-size: 28px;
+  font-size: 36px;
   font-weight: 500;
   letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.author-list a:hover h2,
+.author-list a:focus-visible h2 {
+  color: #e4b56a;
 }
 
 .author-list p {
