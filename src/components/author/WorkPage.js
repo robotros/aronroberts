@@ -14,7 +14,7 @@ export default function WorkPage({slug}) {
   const found = workBySlug(slug);
   const {work, previous, next} = found;
   return (
-    <article className='work'>
+    <article className='work series-page'>
       <JsonLd data={seriesJsonLd(work)} />
       <JsonLd data={breadcrumbJsonLd([
         {name: 'Aron Roberts', path: '/'},
