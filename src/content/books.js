@@ -158,7 +158,7 @@ const works = [
         blurb: 'Book 1 of False Continuity.',
         description: 'Book 1 of False Continuity.',
         longDescription: [
-          'Book 1 of False Continuity. Still to be published.',
+          'Book 1 of False Continuity.',
         ],
         ubl: null,
         characters: [

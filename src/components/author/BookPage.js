@@ -37,7 +37,9 @@ export default function BookPage({slug}) {
       )}
       <div>
         <p className='author-kicker'>
-          {[work.shortTitle, book.status, book.when].filter(Boolean).join(' · ')}
+          {[work.shortTitle, book.status, book.when]
+            .filter((part) => part && part.toLowerCase() !== 'to be published')
+            .join(' · ')}
         </p>
         <h1>{book.title}</h1>
         {paragraphs.map((paragraph) => (

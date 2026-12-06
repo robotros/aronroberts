@@ -21,8 +21,7 @@ export default function AuthorHome() {
       <p className='author-kicker'>Author</p>
       <p className='author-lede'>
         Aron Roberts is a technologist, storyteller, and lifelong reader.
-        The Cities of Stone saga is underway. False Continuity and
-        Chasing Clarity are still to be published.
+        The Cities of Stone saga is underway.
       </p>
       <ol className='author-list'>
         {works.map((work) => (
@@ -30,10 +29,9 @@ export default function AuthorHome() {
             <Link href={'/author/' + work.slug}>
               <Cover work={work} />
               <span className='work-copy'>
-                <p className='author-kicker'>{work.status}</p>
                 <h2>{work.title}</h2>
                 {work.subtitle ? <p className='work-subtitle'>{work.subtitle}</p> : null}
-                <p>{work.summary}</p>
+                {work.summary ? <p>{work.summary}</p> : null}
               </span>
             </Link>
           </li>
