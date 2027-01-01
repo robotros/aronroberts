@@ -36,7 +36,7 @@ export default function Credentials() {
         </ul>
       </section>
       <p className='profile-more'>
-        <a href={profile.linkedin}>Full record on LinkedIn</a>
+        <a href={profile.linkedin} rel='noopener noreferrer'>Full record on LinkedIn</a>
       </p>
     </main>
   );

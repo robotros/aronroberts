@@ -6,6 +6,8 @@ export const metadata = pageMeta({
   title: 'Chasing Clarity · Aron Roberts',
   description: 'Chasing Clarity: A Memoir of a clouded mind.',
   path: '/author/chasing-clarity',
+  image: '/og/chasing-clarity.png',
+  type: 'book',
 });
 
 /**

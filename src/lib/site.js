@@ -5,13 +5,40 @@ const sameAs = [
   'https://github.com/robotros',
 ];
 
+const ogImages = {
+  '/brand/mark.webp': '/og/site.png',
+  '/covers/cities-of-stone.webp': '/og/cities-of-stone.png',
+  '/covers/the-fractured-city.webp': '/og/the-fractured-city.png',
+  '/covers/the-unbroken-keep.webp': '/og/the-unbroken-keep.png',
+  '/covers/false-continuity.webp': '/og/false-continuity.png',
+  '/covers/deception-day.webp': '/og/deception-day.png',
+  '/covers/the-fractured-city/ash.webp': '/og/the-fractured-city.png',
+  '/og/author.png': '/og/author.png',
+  '/og/professional.png': '/og/professional.png',
+  '/og/chasing-clarity.png': '/og/chasing-clarity.png',
+  '/og/site.png': '/og/site.png',
+};
+
+/**
+ * Prefer a 1200×630 PNG card when one exists for the page image.
+ * @param {string|undefined} image
+ * @return {string}
+ */
+function shareImage(image) {
+  if (!image) {
+    return '/og/site.png';
+  }
+  return ogImages[image] || image;
+}
+
 /**
  * Shared title, description, canonical, and social tags for one path.
- * @param {{title: string, description: string, path: string, image?: string, canonical?: string}} page
+ * @param {{title: string, description: string, path: string, image?: string, canonical?: string, type?: string}} page
  * @return {import('next').Metadata}
  */
-function pageMeta({title, description, path, image, canonical}) {
-  const picture = image || '/brand/mark.webp';
+function pageMeta({title, description, path, image, canonical, type}) {
+  const picture = shareImage(image);
+  const large = picture.startsWith('/og/');
   return {
     title,
     description,
@@ -21,12 +48,18 @@ function pageMeta({title, description, path, image, canonical}) {
       description,
       url: canonical || path,
       siteName: 'Aron Roberts',
-      type: 'website',
+      type: type || 'website',
       locale: 'en_US',
-      images: [{url: picture, alt: title}],
+      images: [{
+        url: picture,
+        alt: title,
+        width: large ? 1200 : undefined,
+        height: large ? 630 : undefined,
+        type: large ? 'image/png' : undefined,
+      }],
     },
     twitter: {
-      card: image ? 'summary_large_image' : 'summary',
+      card: large || image ? 'summary_large_image' : 'summary',
       title,
       description,
       images: [picture],
@@ -73,10 +106,41 @@ function listedIsbn(book) {
   return (paperback || ebook || {}).isbn;
 }
 
+const bookFormats = {
+  Ebook: 'https://schema.org/EBook',
+  Paperback: 'https://schema.org/Paperback',
+  Audiobook: 'https://schema.org/AudiobookFormat',
+};
+
+/**
+ * @param {{format: string, price?: string, isbn?: string}} edition
+ * @param {{status: string, ubl?: string|null}} book
+ * @return {object}
+ */
+function editionJsonLd(edition, book) {
+  const data = {
+    '@type': 'Book',
+    bookFormat: bookFormats[edition.format],
+    isbn: edition.isbn,
+  };
+  if (book.ubl && edition.price) {
+    data.offers = {
+      '@type': 'Offer',
+      url: book.ubl,
+      priceCurrency: 'USD',
+      price: edition.price,
+      availability: book.status === 'Preorder'
+        ? 'https://schema.org/PreOrder'
+        : 'https://schema.org/InStock',
+    };
+  }
+  return data;
+}
+
 /**
  * schema.org Book for a catalog entry. Unpublished books omit datePublished.
- * @param {{title: string, cover?: string}} work
- * @param {{slug: string, editions?: {format: string, isbn?: string}[], description: string, status: string, when?: string, ubl?: string|null, blurb?: string, cover?: string}} book
+ * @param {{title: string, cover?: string, kind?: string, slug: string}} work
+ * @param {{slug: string, editions?: {format: string, isbn?: string, price?: string}[], description: string, status: string, when?: string, ubl?: string|null, blurb?: string, cover?: string, longDescription?: string[]}} book
  * @return {object}
  */
 function bookJsonLd(work, book) {
@@ -90,7 +154,7 @@ function bookJsonLd(work, book) {
       url: siteUrl,
     },
     url: siteUrl + '/author/' + book.slug,
-    description: book.blurb || book.description,
+    description: (book.longDescription && book.longDescription[0]) || book.blurb || book.description,
     image: book.cover || work.cover ? siteUrl + (book.cover || work.cover) : undefined,
     inLanguage: 'en',
     genre: work.kind === 'Trilogy' ? undefined : work.kind,
@@ -101,6 +165,9 @@ function bookJsonLd(work, book) {
       url: siteUrl + '/author/' + work.slug,
     },
   };
+  if (book.editions && book.editions.length > 0) {
+    data.workExample = book.editions.map((edition) => editionJsonLd(edition, book));
+  }
   if (book.ubl) {
     const ebook = (book.editions || []).find((edition) => edition.format === 'Ebook' && edition.price);
     data.offers = {
@@ -146,6 +213,74 @@ function seriesJsonLd(work) {
 }
 
 /**
+ * Catalog listing for the author homepage.
+ * @param {{title: string, slug: string, summary?: string}[]} works
+ * @return {object}
+ */
+function catalogJsonLd(works) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Books by Aron Roberts',
+    url: siteUrl + '/author',
+    description: 'Books by Aron Roberts: The Cities of Stone saga, False Continuity, and Chasing Clarity.',
+    isPartOf: {'@type': 'WebSite', url: siteUrl},
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: works.map((work, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: siteUrl + '/author/' + work.slug,
+        name: work.title,
+      })),
+    },
+  };
+}
+
+/**
+ * Character list for one book.
+ * @param {{title: string, slug: string}} book
+ * @param {{name: string, slug: string, role?: string, bio?: string, image?: string}[]} characters
+ * @return {object}
+ */
+function charactersJsonLd(book, characters) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Meet the Characters — ' + book.title,
+    url: siteUrl + '/author/' + book.slug + '/characters',
+    itemListElement: characters.map((character, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: character.name,
+      url: siteUrl + '/author/' + book.slug + '/characters#' + character.slug,
+      description: character.bio || character.role,
+      image: character.image ? siteUrl + character.image : undefined,
+    })),
+  };
+}
+
+/**
+ * Professional profile page.
+ * @return {object}
+ */
+function profileJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: 'IT Applications Leader · Aron Roberts',
+    url: siteUrl + '/professional',
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Aron Roberts',
+      jobTitle: 'Information Technology Application Manager',
+      url: siteUrl + '/professional',
+      sameAs,
+    },
+  };
+}
+
+/**
  * @param {{name: string, path: string}[]} items
  * @return {object}
  */
@@ -167,12 +302,25 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Aron Roberts',
   jobTitle: 'Information Technology Application Manager',
-  description: 'IT applications leader and fiction author.',
+  description: 'IT applications leader and fiction author of The Fractured City.',
   url: siteUrl,
+  image: siteUrl + '/brand/mark.webp',
   worksFor: {
     '@type': 'Organization',
     name: 'Vytalogy Wellness',
   },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'California State University, Long Beach',
+  },
+  knowsAbout: [
+    'Enterprise resource planning',
+    'SAP ECC',
+    'Infor M3',
+    'Microsoft Fabric',
+    'Fiction',
+    'The Cities of Stone saga',
+  ],
   sameAs,
   homeLocation: {
     '@type': 'Place',
@@ -186,6 +334,12 @@ const websiteJsonLd = {
   name: 'Aron Roberts',
   url: siteUrl,
   description: 'IT applications leadership and fiction by Aron Roberts.',
+  publisher: {
+    '@type': 'Person',
+    name: 'Aron Roberts',
+    url: siteUrl,
+  },
+  inLanguage: 'en',
 };
 
 export {
@@ -194,6 +348,9 @@ export {
   pageMeta,
   bookJsonLd,
   seriesJsonLd,
+  catalogJsonLd,
+  charactersJsonLd,
+  profileJsonLd,
   breadcrumbJsonLd,
   personJsonLd,
   websiteJsonLd,

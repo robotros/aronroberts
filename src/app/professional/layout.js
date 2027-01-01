@@ -19,6 +19,7 @@ export const metadata = pageMeta({
   title: 'IT Applications Leader · Aron Roberts',
   description: 'Aron Roberts is Information Technology Application Manager at Vytalogy Wellness, leading ERP programs and systems and AI adoption on Microsoft Fabric, Power Automate, and Copilot.',
   path: '/professional',
+  image: '/og/professional.png',
 });
 
 /**

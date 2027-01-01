@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import {bookBySlug} from '../../content/books';
+import {breadcrumbJsonLd, charactersJsonLd} from '../../lib/site';
+import JsonLd from '../JsonLd';
 
 /**
  * Character portraits for one book.
@@ -14,6 +16,14 @@ export default function CharactersPage({slug}) {
   const {work, book} = found;
   return (
     <article className='author-home characters'>
+      <JsonLd data={charactersJsonLd(book, book.characters)} />
+      <JsonLd data={breadcrumbJsonLd([
+        {name: 'Aron Roberts', path: '/'},
+        {name: 'Books', path: '/author'},
+        {name: work.shortTitle, path: '/author/' + work.slug},
+        {name: book.title, path: '/author/' + book.slug},
+        {name: 'Meet the Characters', path: '/author/' + book.slug + '/characters'},
+      ])} />
       <p className='author-kicker'>{work.title} · {book.label}</p>
       <h1>Meet the Characters</h1>
       <p className='work-subtitle'>{book.title}</p>

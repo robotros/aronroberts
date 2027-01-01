@@ -1,0 +1,5 @@
+Contact: https://github.com/robotros/aronroberts/security
+Contact: https://github.com/robotros
+Expires: 2028-01-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://aronroberts.com/.well-known/security.txt

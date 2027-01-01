@@ -14,8 +14,8 @@ export default function Portfolio() {
       <p className='profile-title'>{profile.title}</p>
       <p className='profile-summary'>{profile.summary}</p>
       <p className='profile-actions'>
-        <a href={profile.linkedin}>LinkedIn</a>
-        <a href={profile.github}>GitHub</a>
+        <a href={profile.linkedin} rel='noopener noreferrer'>LinkedIn</a>
+        <a href={profile.github} rel='noopener noreferrer'>GitHub</a>
       </p>
 
       <section className='profile-section' aria-labelledby='focus-heading'>
