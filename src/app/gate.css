@@ -27,6 +27,23 @@
   text-transform: inherit;
 }
 
+.gate-missing {
+  padding: 28px;
+}
+
+.gate-missing a {
+  color: #e6d8c4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.gate-missing a:hover,
+.gate-missing a:focus-visible {
+  color: #b66e3b;
+}
+
 .gate-grid {
   flex: 1;
   display: grid;

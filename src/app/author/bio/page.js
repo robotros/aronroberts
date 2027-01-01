@@ -5,6 +5,7 @@ export const metadata = pageMeta({
   title: 'Author bio · Aron Roberts',
   description: 'Biography of Aron Roberts, fiction author of the Cities of Stone saga, who grew up in Whittier, California.',
   path: '/author/bio',
+  image: '/og/author.png',
 });
 
 /**

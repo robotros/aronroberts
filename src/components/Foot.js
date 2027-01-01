@@ -17,7 +17,7 @@ class Foot extends Component {
         <p>Aron Roberts · IT Applications Leader</p>
         <p>
           {this.props.social.map((item) => (
-            <a key={item.url} href={item.url}>{item.label}</a>
+            <a key={item.url} href={item.url} rel='noopener noreferrer'>{item.label}</a>
           ))}
         </p>
       </footer>

@@ -1,6 +1,8 @@
 import {works} from '../content/books';
 import {siteUrl} from '../lib/site';
 
+const lastModified = new Date('2027-01-01');
+
 /**
  * Public routes for search engines.
  * @return {import('next').MetadataRoute.Sitemap}
@@ -25,6 +27,7 @@ export default function sitemap() {
   });
   return paths.map((path) => ({
     url: siteUrl + path,
+    lastModified,
     changeFrequency: path === '/' ? 'weekly' : 'monthly',
     priority: priorityFor(path),
   }));

@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import {works} from '../../content/books';
 import Cover from '../../components/author/Cover';
-import {pageMeta} from '../../lib/site';
+import JsonLd from '../../components/JsonLd';
+import {catalogJsonLd, pageMeta} from '../../lib/site';
 
 export const metadata = pageMeta({
   title: 'Books by Aron Roberts',
   description: 'Books by Aron Roberts: The Cities of Stone saga, including The Fractured City, plus False Continuity and the memoir Chasing Clarity.',
   path: '/author',
-  image: '/covers/cities-of-stone.webp',
+  image: '/og/author.png',
 });
 
 /**
@@ -17,6 +18,7 @@ export const metadata = pageMeta({
 export default function AuthorHome() {
   return (
     <main className='author-home'>
+      <JsonLd data={catalogJsonLd(works)} />
       <h1 className='visually-hidden'>Books by Aron Roberts</h1>
       <p className='author-kicker'>Author</p>
       <p className='author-lede'>

@@ -43,4 +43,6 @@ No environment variables are required to build or serve the site.
 
 `next.config.js` is part of the deploy. It sends the security headers and the permanent redirect from `/author/freedom-day` to `/author/false-continuity`.
 
+Crawlers can read `/robots.txt`, `/sitemap.xml`, `/llms.txt`, and `/llms-full.txt`. Markdown versions of the public pages are under `/md`. Security contact details are in `/.well-known/security.txt`.
+
 A push to `master` builds and publishes the production site. A pull request gets a deploy preview. Netlify reports that preview with the header, redirect, and pages-changed checks.
